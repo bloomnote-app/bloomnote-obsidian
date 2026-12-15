@@ -86,8 +86,8 @@ class TaskMetaWidget extends WidgetType {
     }
 
     toDOM(): HTMLElement {
-        const wrap = createDiv();
-        wrap.setCssProps({ "margin-left": `${this.indentPx + 24}px` });
+        const level = Math.max(0, Math.min(8, Math.round(this.indentPx / 20)));
+        const wrap = createDiv({ cls: `bn-lp-indent-${level}` });
         appendTaskMetadata(wrap, this.meta, this.checked, false);
         return wrap;
     }

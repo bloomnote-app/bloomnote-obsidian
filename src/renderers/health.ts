@@ -331,10 +331,8 @@ function renderWorkoutCard(el: HTMLElement, w: ResolvedWorkout, routeSegments: R
         const grid = text.createDiv({ cls: "workout-metrics" });
         metrics.forEach((m, index) => {
             if (m.value === null) return;
-            const cell = grid.createSpan();
-            cell.setCssProps({ "grid-area": `${(index % 2) + 1} / ${Math.floor(index / 2) + 1}` });
-            const ic = cell.createSpan();
-            ic.setCssProps({ color: m.colorVar });
+            const cell = grid.createSpan({ cls: `bn-wm-${index}` });
+            const ic = cell.createSpan({ cls: `bn-wm-icon-${index}` });
             sfIcon(ic, m.icon, m.fallback);
             cell.createEl("b", { text: m.value });
         });

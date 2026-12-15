@@ -678,26 +678,6 @@ body.theme-dark.bn-theme-theme15 .bn-container {
     display: flex; align-items: flex-start; gap: var(--bn-task-gap); margin: 4px 0;
 }
 
-.bn-container .task:has(h1.display-text-style) {
-    --task-line-height: calc(var(--note-title-size) * 1.2);
-}
-
-.bn-container .task:has(h2.display-text-style) {
-    --task-line-height: calc(var(--note-subtitle-size) * 1.2);
-}
-
-.bn-container .task:has(h3.display-text-style) {
-    --task-line-height: calc(var(--note-heading-size) * 1.2);
-}
-
-.bn-container .task:has(h4.display-text-style) {
-    --task-line-height: calc(var(--note-subheading-size) * 1.2);
-}
-
-.bn-container .task:has(small.display-text-style) {
-    --task-line-height: calc(var(--note-caption-size) * 1.35);
-}
-
 .bn-container .task-date {
     display: flex; align-items: baseline; gap: 4px; color: var(--tint); font-size: var(--note-caption-size); line-height: 1.35;
 }
@@ -731,7 +711,7 @@ body.theme-dark.bn-theme-theme15 .bn-container {
 }
 
 .bn-container .placeholder-card {
-    display:flex; align-items:center; justify-content:center; box-sizing:border-box; margin:var(--bn-spacing) 0; padding:0 var(--bn-padding); min-height:var(--bn-placeholder-height); border-radius:var(--block-radius); background:var(--card); color:var(--secondary); font-family:-apple-system, system-ui, sans-serif; font-size:var(--placeholder-font-size); overflow:hidden; break-inside:avoid; page-break-inside:avoid;
+    display:flex; align-items:center; justify-content:center; box-sizing:border-box; margin:var(--bn-spacing) 0; padding:0 var(--bn-padding); min-height:var(--bn-placeholder-height); border-radius:var(--block-radius); background:var(--card); color:var(--secondary); font-family:-apple-system, system-ui, sans-serif; font-size:var(--placeholder-font-size); overflow:hidden;
 }
 
 .bn-container .placeholder-segment {
@@ -1130,10 +1110,6 @@ body.theme-dark.bn-theme-theme15 .bn-container {
     position: relative; display: flex; align-items: center; gap: var(--bn-audio-gap); padding: var(--bn-audio-inset) var(--bn-audio-trailing) var(--bn-audio-inset) var(--bn-audio-leading); min-height: calc(var(--bn-audio-wave-height) + 2 * var(--bn-audio-inset));
 }
 
-.bn-container .voice:has(.voice-title) {
-    padding-block: var(--bn-audio-titled-inset);
-}
-
 .bn-container .voice-wave {
     flex: none; display: grid; place-items: center; width: var(--bn-audio-wave-width); height: var(--bn-audio-wave-height); color: var(--tint);
 }
@@ -1171,9 +1147,7 @@ body.theme-dark.bn-theme-theme15 .bn-container {
 }
 
 @media screen {
-    .bn-container .voice:has(.voice-controls) { flex-wrap: wrap; }
     .bn-container .voice audio.voice-controls { display: block; width: 100%; }
-    .bn-container .voice:has(.voice-controls) .voice-info { flex-basis: 55%; }
 }
 
 .bn-container .voice-transcript summary {
@@ -1256,10 +1230,6 @@ body.theme-dark.bn-theme-theme15 .bn-container {
     position: absolute; top: 50%; left: clamp(min(calc(var(--bn-weather-marker) / 2), 50%), var(--position), 100% - calc(var(--bn-weather-marker) / 2)); transform: translate(-50%, -50%); width: min(var(--bn-weather-marker), 100%); aspect-ratio: 1; border-radius: 50%; box-sizing: border-box; background: white; border: 1.5px solid rgba(0,0,0,.55);
 }
 
-.bn-container .range-bar:dir(rtl) {
-    transform: scaleX(-1);
-}
-
 .bn-container .weather-symbol {
     width: var(--bn-weather-hour-symbol); height: var(--bn-weather-hour-symbol); object-fit: contain;
 }
@@ -1277,7 +1247,7 @@ body.theme-dark.bn-theme-theme15 .bn-container {
 }
 
 .bn-container .weather-day {
-    display: flex; align-items: center; gap: var(--bn-padding); min-height: var(--bn-weather-day-height); break-inside: avoid;
+    display: flex; align-items: center; gap: var(--bn-padding); min-height: var(--bn-weather-day-height);
 }
 
 .bn-container .weather-day + .weather-day {
@@ -1301,7 +1271,7 @@ body.theme-dark.bn-theme-theme15 .bn-container {
 }
 
 .bn-container .forecast-day {
-    display: grid; grid-template-columns: var(--bn-weather-date-column) 1fr auto 1fr minmax(0, var(--bn-weather-range-width)); gap: 0; align-items: center; min-height: 38px; padding: var(--bn-weather-row-inset) 0; border-top: .5px solid var(--separator); break-inside: avoid;
+    display: grid; grid-template-columns: var(--bn-weather-date-column) 1fr auto 1fr minmax(0, var(--bn-weather-range-width)); gap: 0; align-items: center; min-height: 38px; padding: var(--bn-weather-row-inset) 0; border-top: .5px solid var(--separator);
 }
 
 .bn-container .forecast-day > :nth-child(2) {
@@ -1545,11 +1515,11 @@ body.theme-dark.bn-theme-theme15 .bn-container {
 }
 
 .bn-container .media-art {
-    width: var(--bn-media-art); height: var(--bn-media-art); flex: none; border-radius: var(--bn-media-art-radius); background: var(--gray5); background: rgb(from var(--media-background, var(--card)) calc(r + var(--bn-media-contrast)) calc(g + var(--bn-media-contrast)) calc(b + var(--bn-media-contrast)));
+    width: var(--bn-media-art); height: var(--bn-media-art); flex: none; border-radius: var(--bn-media-art-radius); background: color-mix(in srgb, var(--media-background, var(--card)) 82%, var(--gray5));
 }
 
 .bn-container .media-art img {
-    display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; --art-shadow: rgb(from var(--card) calc(r - var(--bn-media-contrast)) calc(g - var(--bn-media-contrast)) calc(b - var(--bn-media-contrast)) / var(--bn-media-shadow-opacity)); box-shadow: 0 0 var(--bn-media-shadow) var(--bn-music-shadow, var(--art-shadow));
+    display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; --art-shadow: rgba(0, 0, 0, 0.22); box-shadow: 0 0 var(--bn-media-shadow) var(--bn-music-shadow, var(--art-shadow));
 }
 
 .bn-container .media-text {
@@ -1946,95 +1916,95 @@ body.theme-dark.bn-theme-theme15 .bn-container {
 .bn-container .ring-seaSand .ring-fg { stroke: var(--ring-seaSand); }
 .bn-container .ring-seaSand .ring-bg { stroke: color-mix(in srgb, var(--ring-seaSand) 30%, transparent); }
 .bn-container .ring-text-seaSand { color: var(--ring-seaSand); }
-.bn-container .ring-date-seaSand { color: var(--ring-seaSand); color: rgb(from var(--ring-seaSand) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-seaSand { color: color-mix(in srgb, var(--ring-seaSand) 72%, var(--secondary)); }
 .bn-container .ring-mintBreeze .ring-fg { stroke: var(--ring-mintBreeze); }
 .bn-container .ring-mintBreeze .ring-bg { stroke: color-mix(in srgb, var(--ring-mintBreeze) 30%, transparent); }
 .bn-container .ring-text-mintBreeze { color: var(--ring-mintBreeze); }
-.bn-container .ring-date-mintBreeze { color: var(--ring-mintBreeze); color: rgb(from var(--ring-mintBreeze) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-mintBreeze { color: color-mix(in srgb, var(--ring-mintBreeze) 72%, var(--secondary)); }
 .bn-container .ring-sunBurst .ring-fg { stroke: var(--ring-sunBurst); }
 .bn-container .ring-sunBurst .ring-bg { stroke: color-mix(in srgb, var(--ring-sunBurst) 30%, transparent); }
 .bn-container .ring-text-sunBurst { color: var(--ring-sunBurst); }
-.bn-container .ring-date-sunBurst { color: var(--ring-sunBurst); color: rgb(from var(--ring-sunBurst) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-sunBurst { color: color-mix(in srgb, var(--ring-sunBurst) 72%, var(--secondary)); }
 .bn-container .ring-mysticMauve .ring-fg { stroke: var(--ring-mysticMauve); }
 .bn-container .ring-mysticMauve .ring-bg { stroke: color-mix(in srgb, var(--ring-mysticMauve) 30%, transparent); }
 .bn-container .ring-text-mysticMauve { color: var(--ring-mysticMauve); }
-.bn-container .ring-date-mysticMauve { color: var(--ring-mysticMauve); color: rgb(from var(--ring-mysticMauve) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-mysticMauve { color: color-mix(in srgb, var(--ring-mysticMauve) 72%, var(--secondary)); }
 .bn-container .ring-blushPetal .ring-fg { stroke: var(--ring-blushPetal); }
 .bn-container .ring-blushPetal .ring-bg { stroke: color-mix(in srgb, var(--ring-blushPetal) 30%, transparent); }
 .bn-container .ring-text-blushPetal { color: var(--ring-blushPetal); }
-.bn-container .ring-date-blushPetal { color: var(--ring-blushPetal); color: rgb(from var(--ring-blushPetal) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-blushPetal { color: color-mix(in srgb, var(--ring-blushPetal) 72%, var(--secondary)); }
 .bn-container .ring-lemonZest .ring-fg { stroke: var(--ring-lemonZest); }
 .bn-container .ring-lemonZest .ring-bg { stroke: color-mix(in srgb, var(--ring-lemonZest) 30%, transparent); }
 .bn-container .ring-text-lemonZest { color: var(--ring-lemonZest); }
-.bn-container .ring-date-lemonZest { color: var(--ring-lemonZest); color: rgb(from var(--ring-lemonZest) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-lemonZest { color: color-mix(in srgb, var(--ring-lemonZest) 72%, var(--secondary)); }
 .bn-container .ring-pinkie .ring-fg { stroke: var(--ring-pinkie); }
 .bn-container .ring-pinkie .ring-bg { stroke: color-mix(in srgb, var(--ring-pinkie) 30%, transparent); }
 .bn-container .ring-text-pinkie { color: var(--ring-pinkie); }
-.bn-container .ring-date-pinkie { color: var(--ring-pinkie); color: rgb(from var(--ring-pinkie) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-pinkie { color: color-mix(in srgb, var(--ring-pinkie) 72%, var(--secondary)); }
 .bn-container .ring-tint0 .ring-fg { stroke: var(--ring-tint0); }
 .bn-container .ring-tint0 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint0) 30%, transparent); }
 .bn-container .ring-text-tint0 { color: var(--ring-tint0); }
-.bn-container .ring-date-tint0 { color: var(--ring-tint0); color: rgb(from var(--ring-tint0) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint0 { color: color-mix(in srgb, var(--ring-tint0) 72%, var(--secondary)); }
 .bn-container .ring-tint1 .ring-fg { stroke: var(--ring-tint1); }
 .bn-container .ring-tint1 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint1) 30%, transparent); }
 .bn-container .ring-text-tint1 { color: var(--ring-tint1); }
-.bn-container .ring-date-tint1 { color: var(--ring-tint1); color: rgb(from var(--ring-tint1) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint1 { color: color-mix(in srgb, var(--ring-tint1) 72%, var(--secondary)); }
 .bn-container .ring-tint2 .ring-fg { stroke: var(--ring-tint2); }
 .bn-container .ring-tint2 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint2) 30%, transparent); }
 .bn-container .ring-text-tint2 { color: var(--ring-tint2); }
-.bn-container .ring-date-tint2 { color: var(--ring-tint2); color: rgb(from var(--ring-tint2) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint2 { color: color-mix(in srgb, var(--ring-tint2) 72%, var(--secondary)); }
 .bn-container .ring-tint3 .ring-fg { stroke: var(--ring-tint3); }
 .bn-container .ring-tint3 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint3) 30%, transparent); }
 .bn-container .ring-text-tint3 { color: var(--ring-tint3); }
-.bn-container .ring-date-tint3 { color: var(--ring-tint3); color: rgb(from var(--ring-tint3) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint3 { color: color-mix(in srgb, var(--ring-tint3) 72%, var(--secondary)); }
 .bn-container .ring-tint4 .ring-fg { stroke: var(--ring-tint4); }
 .bn-container .ring-tint4 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint4) 30%, transparent); }
 .bn-container .ring-text-tint4 { color: var(--ring-tint4); }
-.bn-container .ring-date-tint4 { color: var(--ring-tint4); color: rgb(from var(--ring-tint4) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint4 { color: color-mix(in srgb, var(--ring-tint4) 72%, var(--secondary)); }
 .bn-container .ring-tint5 .ring-fg { stroke: var(--ring-tint5); }
 .bn-container .ring-tint5 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint5) 30%, transparent); }
 .bn-container .ring-text-tint5 { color: var(--ring-tint5); }
-.bn-container .ring-date-tint5 { color: var(--ring-tint5); color: rgb(from var(--ring-tint5) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint5 { color: color-mix(in srgb, var(--ring-tint5) 72%, var(--secondary)); }
 .bn-container .ring-tint6 .ring-fg { stroke: var(--ring-tint6); }
 .bn-container .ring-tint6 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint6) 30%, transparent); }
 .bn-container .ring-text-tint6 { color: var(--ring-tint6); }
-.bn-container .ring-date-tint6 { color: var(--ring-tint6); color: rgb(from var(--ring-tint6) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint6 { color: color-mix(in srgb, var(--ring-tint6) 72%, var(--secondary)); }
 .bn-container .ring-tint7 .ring-fg { stroke: var(--ring-tint7); }
 .bn-container .ring-tint7 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint7) 30%, transparent); }
 .bn-container .ring-text-tint7 { color: var(--ring-tint7); }
-.bn-container .ring-date-tint7 { color: var(--ring-tint7); color: rgb(from var(--ring-tint7) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint7 { color: color-mix(in srgb, var(--ring-tint7) 72%, var(--secondary)); }
 .bn-container .ring-tint8 .ring-fg { stroke: var(--ring-tint8); }
 .bn-container .ring-tint8 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint8) 30%, transparent); }
 .bn-container .ring-text-tint8 { color: var(--ring-tint8); }
-.bn-container .ring-date-tint8 { color: var(--ring-tint8); color: rgb(from var(--ring-tint8) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint8 { color: color-mix(in srgb, var(--ring-tint8) 72%, var(--secondary)); }
 .bn-container .ring-tint9 .ring-fg { stroke: var(--ring-tint9); }
 .bn-container .ring-tint9 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint9) 30%, transparent); }
 .bn-container .ring-text-tint9 { color: var(--ring-tint9); }
-.bn-container .ring-date-tint9 { color: var(--ring-tint9); color: rgb(from var(--ring-tint9) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint9 { color: color-mix(in srgb, var(--ring-tint9) 72%, var(--secondary)); }
 .bn-container .ring-tint10 .ring-fg { stroke: var(--ring-tint10); }
 .bn-container .ring-tint10 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint10) 30%, transparent); }
 .bn-container .ring-text-tint10 { color: var(--ring-tint10); }
-.bn-container .ring-date-tint10 { color: var(--ring-tint10); color: rgb(from var(--ring-tint10) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint10 { color: color-mix(in srgb, var(--ring-tint10) 72%, var(--secondary)); }
 .bn-container .ring-tint11 .ring-fg { stroke: var(--ring-tint11); }
 .bn-container .ring-tint11 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint11) 30%, transparent); }
 .bn-container .ring-text-tint11 { color: var(--ring-tint11); }
-.bn-container .ring-date-tint11 { color: var(--ring-tint11); color: rgb(from var(--ring-tint11) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint11 { color: color-mix(in srgb, var(--ring-tint11) 72%, var(--secondary)); }
 .bn-container .ring-tint12 .ring-fg { stroke: var(--ring-tint12); }
 .bn-container .ring-tint12 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint12) 30%, transparent); }
 .bn-container .ring-text-tint12 { color: var(--ring-tint12); }
-.bn-container .ring-date-tint12 { color: var(--ring-tint12); color: rgb(from var(--ring-tint12) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint12 { color: color-mix(in srgb, var(--ring-tint12) 72%, var(--secondary)); }
 .bn-container .ring-tint13 .ring-fg { stroke: var(--ring-tint13); }
 .bn-container .ring-tint13 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint13) 30%, transparent); }
 .bn-container .ring-text-tint13 { color: var(--ring-tint13); }
-.bn-container .ring-date-tint13 { color: var(--ring-tint13); color: rgb(from var(--ring-tint13) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint13 { color: color-mix(in srgb, var(--ring-tint13) 72%, var(--secondary)); }
 .bn-container .ring-tint14 .ring-fg { stroke: var(--ring-tint14); }
 .bn-container .ring-tint14 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint14) 30%, transparent); }
 .bn-container .ring-text-tint14 { color: var(--ring-tint14); }
-.bn-container .ring-date-tint14 { color: var(--ring-tint14); color: rgb(from var(--ring-tint14) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint14 { color: color-mix(in srgb, var(--ring-tint14) 72%, var(--secondary)); }
 .bn-container .ring-tint15 .ring-fg { stroke: var(--ring-tint15); }
 .bn-container .ring-tint15 .ring-bg { stroke: color-mix(in srgb, var(--ring-tint15) 30%, transparent); }
 .bn-container .ring-text-tint15 { color: var(--ring-tint15); }
-.bn-container .ring-date-tint15 { color: var(--ring-tint15); color: rgb(from var(--ring-tint15) calc(r + var(--ring-detail-shift)) calc(g + var(--ring-detail-shift)) calc(b + var(--ring-detail-shift))); }
+.bn-container .ring-date-tint15 { color: color-mix(in srgb, var(--ring-tint15) 72%, var(--secondary)); }
 
 /* ==========================================================================
    Obsidian-specific integration & interactive polish for Bloomnote Blocks.
@@ -2089,14 +2059,7 @@ body.theme-dark.bn-theme-obsidian .bn-container {
 /* Hide metadata-only fences cleanly without empty block gaps */
 .bn-container.bn-hidden,
 .bn-hidden {
-    display: none !important;
-}
-
-.el-pre:has(> .bn-container.bn-hidden),
-.cm-preview-code-block:has(.bn-container.bn-hidden) {
-    margin: 0 !important;
-    padding: 0 !important;
-    min-height: 0 !important;
+    display: none;
 }
 
 /* Live Preview widget wrapper */
@@ -2250,8 +2213,8 @@ body.theme-dark .bn-container a.block:hover {
     padding: 4px var(--bn-formula-padding);
 }
 
-.bn-container .block.latex mjx-container {
-    margin: 0 !important;
+.bn-container .block.latex .MathJax {
+    margin: 0;
 }
 
 /* Location card: subtle grid backdrop + clean "Open in Maps" chip */
@@ -2367,7 +2330,6 @@ body.theme-dark .bn-container a.block:hover {
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 4px;
-    scrollbar-width: thin;
 }
 
 .bn-container .weather-hour {
@@ -2409,6 +2371,15 @@ body.theme-dark .bn-container a.block:hover {
     font-size: 14px;
 }
 
+.bn-container .bn-wm-0 { grid-area: 1 / 1; }
+.bn-container .bn-wm-1 { grid-area: 2 / 1; }
+.bn-container .bn-wm-2 { grid-area: 1 / 2; }
+.bn-container .bn-wm-3 { grid-area: 2 / 2; }
+.bn-container .bn-wm-icon-0 { color: var(--health-awake); }
+.bn-container .bn-wm-icon-1 { color: var(--health-exercise); }
+.bn-container .bn-wm-icon-2 { color: var(--health-move); }
+.bn-container .bn-wm-icon-3 { color: var(--health-stand); }
+
 .bn-container .workout-steps {
     display: flex;
     align-items: center;
@@ -2437,7 +2408,7 @@ body.theme-dark .bn-container a.block:hover {
 
 .bn-container .sleep-bar.is-zero {
     min-width: 0;
-    width: 0 !important;
+    width: 0;
 }
 
 .bn-container .sleep-stage-label {
@@ -2920,6 +2891,25 @@ body.theme-dark.bn-sketch-invert .bn-container .sketch-img {
 .bn-container .task {
     margin: 4px 0;
 }
+
+.bn-container .task.bn-indent-1 { margin-left: 20px; }
+.bn-container .task.bn-indent-2 { margin-left: 40px; }
+.bn-container .task.bn-indent-3 { margin-left: 60px; }
+.bn-container .task.bn-indent-4 { margin-left: 80px; }
+.bn-container .task.bn-indent-5 { margin-left: 100px; }
+.bn-container .task.bn-indent-6 { margin-left: 120px; }
+.bn-container .task.bn-indent-7 { margin-left: 140px; }
+.bn-container .task.bn-indent-8 { margin-left: 160px; }
+
+.bn-lp-indent-0 { margin-left: 24px; }
+.bn-lp-indent-1 { margin-left: 44px; }
+.bn-lp-indent-2 { margin-left: 64px; }
+.bn-lp-indent-3 { margin-left: 84px; }
+.bn-lp-indent-4 { margin-left: 104px; }
+.bn-lp-indent-5 { margin-left: 124px; }
+.bn-lp-indent-6 { margin-left: 144px; }
+.bn-lp-indent-7 { margin-left: 164px; }
+.bn-lp-indent-8 { margin-left: 184px; }
 
 .bn-task-meta {
     display: flex;

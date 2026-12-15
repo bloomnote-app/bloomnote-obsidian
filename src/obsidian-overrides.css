@@ -51,14 +51,7 @@ body.theme-dark.bn-theme-obsidian .bn-container {
 /* Hide metadata-only fences cleanly without empty block gaps */
 .bn-container.bn-hidden,
 .bn-hidden {
-    display: none !important;
-}
-
-.el-pre:has(> .bn-container.bn-hidden),
-.cm-preview-code-block:has(.bn-container.bn-hidden) {
-    margin: 0 !important;
-    padding: 0 !important;
-    min-height: 0 !important;
+    display: none;
 }
 
 /* Live Preview widget wrapper */
@@ -212,8 +205,8 @@ body.theme-dark .bn-container a.block:hover {
     padding: 4px var(--bn-formula-padding);
 }
 
-.bn-container .block.latex mjx-container {
-    margin: 0 !important;
+.bn-container .block.latex .MathJax {
+    margin: 0;
 }
 
 /* Location card: subtle grid backdrop + clean "Open in Maps" chip */
@@ -329,7 +322,6 @@ body.theme-dark .bn-container a.block:hover {
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 4px;
-    scrollbar-width: thin;
 }
 
 .bn-container .weather-hour {
@@ -371,6 +363,15 @@ body.theme-dark .bn-container a.block:hover {
     font-size: 14px;
 }
 
+.bn-container .bn-wm-0 { grid-area: 1 / 1; }
+.bn-container .bn-wm-1 { grid-area: 2 / 1; }
+.bn-container .bn-wm-2 { grid-area: 1 / 2; }
+.bn-container .bn-wm-3 { grid-area: 2 / 2; }
+.bn-container .bn-wm-icon-0 { color: var(--health-awake); }
+.bn-container .bn-wm-icon-1 { color: var(--health-exercise); }
+.bn-container .bn-wm-icon-2 { color: var(--health-move); }
+.bn-container .bn-wm-icon-3 { color: var(--health-stand); }
+
 .bn-container .workout-steps {
     display: flex;
     align-items: center;
@@ -399,7 +400,7 @@ body.theme-dark .bn-container a.block:hover {
 
 .bn-container .sleep-bar.is-zero {
     min-width: 0;
-    width: 0 !important;
+    width: 0;
 }
 
 .bn-container .sleep-stage-label {
@@ -882,6 +883,25 @@ body.theme-dark.bn-sketch-invert .bn-container .sketch-img {
 .bn-container .task {
     margin: 4px 0;
 }
+
+.bn-container .task.bn-indent-1 { margin-left: 20px; }
+.bn-container .task.bn-indent-2 { margin-left: 40px; }
+.bn-container .task.bn-indent-3 { margin-left: 60px; }
+.bn-container .task.bn-indent-4 { margin-left: 80px; }
+.bn-container .task.bn-indent-5 { margin-left: 100px; }
+.bn-container .task.bn-indent-6 { margin-left: 120px; }
+.bn-container .task.bn-indent-7 { margin-left: 140px; }
+.bn-container .task.bn-indent-8 { margin-left: 160px; }
+
+.bn-lp-indent-0 { margin-left: 24px; }
+.bn-lp-indent-1 { margin-left: 44px; }
+.bn-lp-indent-2 { margin-left: 64px; }
+.bn-lp-indent-3 { margin-left: 84px; }
+.bn-lp-indent-4 { margin-left: 104px; }
+.bn-lp-indent-5 { margin-left: 124px; }
+.bn-lp-indent-6 { margin-left: 144px; }
+.bn-lp-indent-7 { margin-left: 164px; }
+.bn-lp-indent-8 { margin-left: 184px; }
 
 .bn-task-meta {
     display: flex;
