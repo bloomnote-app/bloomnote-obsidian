@@ -332,6 +332,10 @@ body.theme-dark .bn-container {
 }
 
 /* Bloomnote 16-theme presets (BloomTheme.swift + Assets.xcassets) */
+body { --bn-task-tint: #495976; }
+body.theme-dark { --bn-task-tint: #CDDBF7; }
+body.bn-theme-theme1 { --bn-task-tint: #CC7C5E; }
+body.theme-dark.bn-theme-theme1 { --bn-task-tint: #CC7C5E; }
 body.bn-theme-theme1 .bn-container {
     --tint: #CC7C5E;
     --tint-faint: rgba(204,124,94,0.08);
@@ -350,6 +354,8 @@ body.theme-dark.bn-theme-theme1 .bn-container {
     --health-stand: #FF9C67;
     --health-awake: #8DA650;
 }
+body.bn-theme-theme2 { --bn-task-tint: #E08FA5; }
+body.theme-dark.bn-theme-theme2 { --bn-task-tint: #EDA6B9; }
 body.bn-theme-theme2 .bn-container {
     --tint: #E08FA5;
     --tint-faint: rgba(224,143,165,0.08);
@@ -368,6 +374,8 @@ body.theme-dark.bn-theme-theme2 .bn-container {
     --health-stand: #85709B;
     --health-awake: #C96B7B;
 }
+body.bn-theme-theme3 { --bn-task-tint: #649797; }
+body.theme-dark.bn-theme-theme3 { --bn-task-tint: #A7CAB9; }
 body.bn-theme-theme3 .bn-container {
     --tint: #649797;
     --tint-faint: rgba(100,151,151,0.08);
@@ -386,6 +394,8 @@ body.theme-dark.bn-theme-theme3 .bn-container {
     --health-stand: #649797;
     --health-awake: #F48357;
 }
+body.bn-theme-theme4 { --bn-task-tint: #CD5654; }
+body.theme-dark.bn-theme-theme4 { --bn-task-tint: #CD5654; }
 body.bn-theme-theme4 .bn-container {
     --tint: #CD5654;
     --tint-faint: rgba(205,86,84,0.08);
@@ -404,6 +414,8 @@ body.theme-dark.bn-theme-theme4 .bn-container {
     --health-stand: #FFD969;
     --health-awake: #FFB165;
 }
+body.bn-theme-theme5 { --bn-task-tint: #85709B; }
+body.theme-dark.bn-theme-theme5 { --bn-task-tint: #B0A0C8; }
 body.bn-theme-theme5 .bn-container {
     --tint: #85709B;
     --tint-faint: rgba(133,112,155,0.08);
@@ -422,6 +434,8 @@ body.theme-dark.bn-theme-theme5 .bn-container {
     --health-stand: #85709B;
     --health-awake: #C96B7B;
 }
+body.bn-theme-theme6 { --bn-task-tint: #FEB926; }
+body.theme-dark.bn-theme-theme6 { --bn-task-tint: #FEB926; }
 body.bn-theme-theme6 .bn-container {
     --tint: #FEB926;
     --tint-faint: rgba(254,185,38,0.08);
@@ -440,6 +454,8 @@ body.theme-dark.bn-theme-theme6 .bn-container {
     --health-stand: #FF9C67;
     --health-awake: #B1E33A;
 }
+body.bn-theme-theme7 { --bn-task-tint: #649797; }
+body.theme-dark.bn-theme-theme7 { --bn-task-tint: #A7CAB9; }
 body.bn-theme-theme7 .bn-container {
     --tint: #649797;
     --tint-faint: rgba(100,151,151,0.08);
@@ -458,6 +474,8 @@ body.theme-dark.bn-theme-theme7 .bn-container {
     --health-stand: #649797;
     --health-awake: #F48357;
 }
+body.bn-theme-theme8 { --bn-task-tint: #3E86A7; }
+body.theme-dark.bn-theme-theme8 { --bn-task-tint: #9AD9E6; }
 body.bn-theme-theme8 .bn-container {
     --tint: #3E86A7;
     --tint-faint: rgba(62,134,167,0.08);
@@ -476,6 +494,8 @@ body.theme-dark.bn-theme-theme8 .bn-container {
     --health-stand: #42A0C7;
     --health-awake: #ED7DAB;
 }
+body.bn-theme-theme9 { --bn-task-tint: #FF7576; }
+body.theme-dark.bn-theme-theme9 { --bn-task-tint: #FF8788; }
 body.bn-theme-theme9 .bn-container {
     --tint: #FF7576;
     --tint-faint: rgba(255,117,118,0.08);
@@ -494,6 +514,8 @@ body.theme-dark.bn-theme-theme9 .bn-container {
     --health-stand: #FFD969;
     --health-awake: #FFB165;
 }
+body.bn-theme-theme10 { --bn-task-tint: #695B58; }
+body.theme-dark.bn-theme-theme10 { --bn-task-tint: #998B88; }
 body.bn-theme-theme10 .bn-container {
     --tint: #695B58;
     --tint-faint: rgba(105,91,88,0.08);
@@ -512,6 +534,8 @@ body.theme-dark.bn-theme-theme10 .bn-container {
     --health-stand: #EAC1CF;
     --health-awake: #998B88;
 }
+body.bn-theme-theme11 { --bn-task-tint: #FEB926; }
+body.theme-dark.bn-theme-theme11 { --bn-task-tint: #FEB926; }
 body.bn-theme-theme11 .bn-container {
     --tint: #FEB926;
     --tint-faint: rgba(254,185,38,0.08);
@@ -530,6 +554,8 @@ body.theme-dark.bn-theme-theme11 .bn-container {
     --health-stand: #FF9C67;
     --health-awake: #B1E33A;
 }
+body.bn-theme-theme12 { --bn-task-tint: #3E86A7; }
+body.theme-dark.bn-theme-theme12 { --bn-task-tint: #9AD9E6; }
 body.bn-theme-theme12 .bn-container {
     --tint: #3E86A7;
     --tint-faint: rgba(62,134,167,0.08);
@@ -548,6 +574,8 @@ body.theme-dark.bn-theme-theme12 .bn-container {
     --health-stand: #42A0C7;
     --health-awake: #CD5654;
 }
+body.bn-theme-theme13 { --bn-task-tint: #A55704; }
+body.theme-dark.bn-theme-theme13 { --bn-task-tint: #B07E49; }
 body.bn-theme-theme13 .bn-container {
     --tint: #A55704;
     --tint-faint: rgba(165,87,4,0.08);
@@ -566,6 +594,8 @@ body.theme-dark.bn-theme-theme13 .bn-container {
     --health-stand: #EAC1CF;
     --health-awake: #B07E49;
 }
+body.bn-theme-theme14 { --bn-task-tint: #B77466; }
+body.theme-dark.bn-theme-theme14 { --bn-task-tint: #E2B59A; }
 body.bn-theme-theme14 .bn-container {
     --tint: #B77466;
     --tint-faint: rgba(183,116,102,0.08);
@@ -584,6 +614,8 @@ body.theme-dark.bn-theme-theme14 .bn-container {
     --health-stand: #D8798C;
     --health-awake: #E2B59A;
 }
+body.bn-theme-theme15 { --bn-task-tint: #3C6147; }
+body.theme-dark.bn-theme-theme15 { --bn-task-tint: #559368; }
 body.bn-theme-theme15 .bn-container {
     --tint: #3C6147;
     --tint-faint: rgba(60,97,71,0.08);
@@ -2048,6 +2080,10 @@ body.theme-dark.bn-surface-obsidian .bn-container {
 }
 
 /* Tint override option: follow Obsidian's accent color */
+body.bn-theme-obsidian {
+    --bn-task-tint: var(--interactive-accent, #CC7C5E);
+}
+
 body.bn-theme-obsidian .bn-container,
 body.theme-dark.bn-theme-obsidian .bn-container {
     --tint: var(--interactive-accent, #495976);
@@ -2085,7 +2121,6 @@ body.theme-dark.bn-theme-obsidian .bn-container {
 .cm-content .bn-container a {
     text-decoration: none;
     background-image: none;
-    padding-inline-end: 0;
 }
 
 .markdown-rendered .bn-container a.external-link,
@@ -2241,42 +2276,16 @@ body.theme-dark .bn-container a.block:hover {
     font-variant-numeric: tabular-nums;
 }
 
-.bn-container .map-open-link {
+.bn-container .map-card-link {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    inset: 0;
     z-index: 3;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--card) 88%, transparent);
-    backdrop-filter: blur(8px);
-    color: var(--tint);
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.3;
+    display: block;
 }
 
-.bn-container .map-open-link:hover {
-    background: var(--card);
-}
-
-.bn-container .map-sub {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.bn-container .map-sub-title {
-    font-weight: 500;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.bn-container .map-sub-detail {
-    color: var(--secondary);
-    font-size: var(--note-caption-size);
-    overflow: hidden;
-    text-overflow: ellipsis;
+.bn-container .map .map-sub {
+    pointer-events: none;
+    z-index: 2;
 }
 
 /* Mood card: crisp face badge + optional valence/label layout */
@@ -2809,7 +2818,7 @@ body.theme-dark.bn-sketch-invert .bn-container .sketch-img {
 }
 
 body.theme-dark .bn-container .bn-map-tiles {
-    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.82);
+    filter: invert(1) hue-rotate(180deg) brightness(0.88) contrast(0.92) saturate(0.35);
 }
 
 .bn-container .bn-map-tiles img.bn-map-tile,
@@ -2887,8 +2896,8 @@ body.theme-dark .bn-container .bn-map-endpoint {
     position: absolute;
     right: 6px;
     bottom: 5px;
-    z-index: 3;
-    padding: 1px 5px;
+    z-index: 4;
+    padding: 1px 6px;
     border-radius: 4px;
     background: color-mix(in srgb, var(--card) 78%, transparent);
     color: var(--secondary);
@@ -2904,10 +2913,6 @@ body.theme-dark .bn-container .bn-map-endpoint {
 
 .bn-container .location-map-stage .bn-map-attribution {
     bottom: calc(var(--bn-map-title-height) + 4px);
-}
-
-.bn-container .map .map-sub {
-    z-index: 3;
 }
 
 .bn-container .workout-map.workout-map-stage {
@@ -2963,7 +2968,7 @@ body.theme-dark .bn-container .bn-map-endpoint {
 }
 
 .bn-container .logger-map .logger-map-stage {
-    height: 70px;
+    height: var(--bn-map-height);
 }
 
 .bn-container .logger-map .map-sub {
@@ -3040,11 +3045,11 @@ body.theme-dark .bn-container .bn-map-endpoint {
 }
 
 .bn-container .logger-map {
-    min-height: 70px;
+    min-height: var(--bn-map-height);
 }
 
 .bn-container .logger-map .map-strip {
-    height: 70px;
+    height: var(--bn-map-height);
 }
 
 /* Nested page card: subtle unlinked state */

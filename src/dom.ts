@@ -37,7 +37,8 @@ export function registerManagedMedia(
 
 /** Creates a Bloomnote `.block` card container matching `MarkdownToHTML.swift`. */
 export function blockEl(parent: HTMLElement, ...cls: string[]): HTMLDivElement {
-    return parent.createDiv({ cls: ["block", ...cls] });
+    const tokens = cls.flatMap((c) => c.split(/\s+/)).filter(Boolean);
+    return parent.createDiv({ cls: ["block", ...tokens] });
 }
 
 export function spacer(parent: HTMLElement): HTMLSpanElement {

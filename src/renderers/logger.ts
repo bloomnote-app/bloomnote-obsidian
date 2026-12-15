@@ -377,46 +377,36 @@ function renderFieldValue(
                 isValidCoord({ latitude: loc.latitude, longitude: loc.longitude })
                     ? { latitude: loc.latitude, longitude: loc.longitude }
                     : null;
-            const map = parent.createSpan({ cls: "logger-map" });
+            const label = loc.title || loc.subtitle || "Location";
+            const map: HTMLElement = coord
+                ? parent.createEl("a", {
+                      cls: "logger-map bn-clickable",
+                      attr: {
+                          href: mapsUrl(coord.latitude, coord.longitude, loc.title || loc.subtitle),
+                          target: "_blank",
+                          rel: "noopener",
+                          title: "Open in Maps",
+                          "aria-label": `Open ${label} in Maps`,
+                      },
+                  })
+                : parent.createSpan({ cls: "logger-map" });
             if (coord && mapProvider !== "off") {
-                const mapStage = renderTiledMap(map, {
+                renderTiledMap(map, {
                     provider: mapProvider,
                     stageClass: "logger-map-stage",
-                    frameHeight: 70,
-                    centerOffsetY: -10,
+                    frameHeight: 90,
+                    centerOffsetY: -14,
                     singlePin: coord,
                     singlePointZoom: 15,
                     strokeColor: "var(--tint)",
                     hideAttribution: true,
                     ariaLabel: loc.title ? `Map of ${loc.title}` : "Location map",
                 });
-                if (mapStage) {
-                    mapStage.createEl("a", {
-                        cls: "map-open-link",
-                        text: "Maps ↗",
-                        attr: {
-                            href: mapsUrl(coord.latitude, coord.longitude, loc.title),
-                            target: "_blank",
-                            rel: "noopener",
-                        },
-                    });
-                }
             } else {
                 const strip = map.createDiv({ cls: "map-strip" });
                 sfIcon(strip.createSpan({ cls: "map-pin" }), "mappin.and.ellipse", "📍");
-                if (coord) {
-                    strip.createEl("a", {
-                        cls: "map-open-link",
-                        text: "Maps ↗",
-                        attr: {
-                            href: mapsUrl(coord.latitude, coord.longitude, loc.title),
-                            target: "_blank",
-                            rel: "noopener",
-                        },
-                    });
-                }
             }
-            map.createSpan({ cls: "map-sub", text: loc.title || loc.subtitle || "Location" });
+            map.createSpan({ cls: "map-sub", text: label });
             return;
         }
         default: {

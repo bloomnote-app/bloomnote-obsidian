@@ -34,7 +34,7 @@ export interface BloomnoteSettings {
 }
 
 export const DEFAULT_SETTINGS: BloomnoteSettings = {
-    theme: "theme0",
+    theme: "theme1",
     surface: "bloomnote",
     temperatureUnit: "auto",
     mapTiles: "hot",
@@ -44,8 +44,8 @@ export const DEFAULT_SETTINGS: BloomnoteSettings = {
 };
 
 export const THEME_LABELS: Record<BloomnoteThemeId, string> = {
-    theme0: "Bloomnote default (slate blue)",
-    theme1: "Terracotta",
+    theme1: "Terracotta (Bloomnote default)",
+    theme0: "Slate blue",
     theme2: "Rose petal",
     theme3: "Sage teal",
     theme4: "Crimson coral",
