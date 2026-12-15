@@ -207,20 +207,29 @@ export function isEmojiLike(raw: string): boolean {
  * with warm sun accent where appropriate.
  */
 export function weatherIconEl(parent: HTMLElement, symbolName: string, cls = "weather-symbol"): HTMLElement {
-    const host = parent.createSpan({ cls });
     const s = symbolName.toLowerCase();
-    const isSunOrMoonOnly = s === "sun.max" || s === "sun.max.fill" || s === "moon" || s === "moon.fill" || s === "moon.stars" || s === "moon.stars.fill";
-    if (isSunOrMoonOnly) {
-        host.style.color = "#FF9500";
-    } else if (s.includes("bolt") || s.includes("lightning")) {
-        host.style.color = "#FF9500";
-    } else if (s.includes("rain") || s.includes("drizzle") || s.includes("snow") || s.includes("sleet") || s.includes("hail")) {
-        host.style.color = "#4A90E2";
+    const isSunOrMoonOnly =
+        s === "sun.max" ||
+        s === "sun.max.fill" ||
+        s === "moon" ||
+        s === "moon.fill" ||
+        s === "moon.stars" ||
+        s === "moon.stars.fill";
+    let toneCls = "bn-weather-muted";
+    if (isSunOrMoonOnly || s.includes("bolt") || s.includes("lightning")) {
+        toneCls = "bn-weather-sun";
+    } else if (
+        s.includes("rain") ||
+        s.includes("drizzle") ||
+        s.includes("snow") ||
+        s.includes("sleet") ||
+        s.includes("hail")
+    ) {
+        toneCls = "bn-weather-precip";
     } else if (s.includes("sun")) {
-        host.style.color = "#FF9500";
-    } else {
-        host.style.color = "var(--secondary)";
+        toneCls = "bn-weather-sun";
     }
+    const host = parent.createSpan({ cls: [cls, toneCls] });
     sfIcon(host, symbolName, weatherEmoji(symbolName));
     return host;
 }
@@ -273,10 +282,12 @@ export function videoBadgeSvg(isLivePhoto: boolean, sidePx: number, insetPx = 10
         "aria-hidden": "true",
         viewBox: "0 0 24 24",
     });
-    svg.style.width = `${sidePx}px`;
-    svg.style.height = `${sidePx}px`;
-    svg.style.top = `${insetPx}px`;
-    svg.style.left = `${insetPx}px`;
+    svg.setCssProps({
+        width: `${sidePx}px`,
+        height: `${sidePx}px`,
+        top: `${insetPx}px`,
+        left: `${insetPx}px`,
+    });
 
     if (isLivePhoto) {
         const g = createSvgEl("g", {

@@ -47,8 +47,7 @@ export const countdown: BlockRenderer = (el, fields, { assets }) => {
     const copy = left.createDiv({ cls: "cd-copy" });
 
     let dateText = "Set due date";
-    const daysEl = document.createElement("div");
-    daysEl.className = `cd-days ring-text-${ringColor}`;
+    const daysEl = createDiv({ cls: `cd-days ring-text-${ringColor}` });
 
     if (due) {
         dateText = mediumDate(due);

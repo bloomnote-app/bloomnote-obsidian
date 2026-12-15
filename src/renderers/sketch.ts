@@ -17,8 +17,7 @@ export const sketch: BlockRenderer = (el, fields, { assets }) => {
     const card = blockEl(el, "sketch");
 
     if (previewUrl) {
-        const img = card.createEl("img", { cls: "sketch-img", attr: { src: previewUrl, alt: "Sketch" } });
-        img.style.cursor = "zoom-in";
+        const img = card.createEl("img", { cls: "sketch-img bn-zoomable", attr: { src: previewUrl, alt: "Sketch" } });
         img.addEventListener("click", () => openImageLightbox(previewUrl, "Sketch"));
         img.addEventListener("error", () => {
             img.remove();

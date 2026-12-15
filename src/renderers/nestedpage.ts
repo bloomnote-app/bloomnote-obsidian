@@ -57,7 +57,9 @@ export const nestedpage: BlockRenderer = (el, fields, { app, sourcePath }) => {
         card.addClass("bn-clickable");
         card.setAttr("role", "button");
         card.setAttr("tabindex", "0");
-        const open = () => app.workspace.openLinkText(dest.path, sourcePath, false);
+        const open = (): void => {
+            void app.workspace.openLinkText(dest.path, sourcePath, false);
+        };
         card.addEventListener("click", open);
         card.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {

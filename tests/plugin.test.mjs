@@ -69,6 +69,11 @@ class MockElement {
     setAttr(k, v) {
         this.setAttribute(k, v);
     }
+    setCssProps(props) {
+        for (const [k, v] of Object.entries(props)) {
+            this.style.setProperty(k, v);
+        }
+    }
 
     addClass(...cls) {
         for (const c of cls) {
@@ -214,6 +219,23 @@ function setupEnvironment() {
         addEventListener: () => {},
         removeEventListener: () => {},
     };
+    const makeDetached = (tag, opts = {}) => {
+        const el = new MockElement(tag);
+        if (opts && typeof opts === "object") {
+            if (opts.cls) {
+                if (Array.isArray(opts.cls)) el.addClass(...opts.cls);
+                else el.addClass(opts.cls);
+            }
+            if (opts.text !== undefined) el.textContent = String(opts.text);
+            if (opts.attr) {
+                for (const [k, v] of Object.entries(opts.attr)) el.setAttribute(k, v);
+            }
+        }
+        return el;
+    };
+    globalThis.createEl = makeDetached;
+    globalThis.createDiv = (opts) => makeDetached("div", opts);
+    globalThis.createSpan = (opts) => makeDetached("span", opts);
     globalThis.window = {
         requestAnimationFrame: (cb) => {
             cb();

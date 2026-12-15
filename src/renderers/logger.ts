@@ -151,10 +151,10 @@ export const logger: BlockRenderer = (el, fields, { assets }) => {
     row.createSpan({ cls: "logger-name", text: name ?? "Logger" });
 
     // Optional legacy/simple summary row (when distinct title, subtitle, or scalar number/unit exist)
-    const showScalarTitle = rawTitle && rawTitle !== name;
+    const showScalarTitle = Boolean(rawTitle && rawTitle !== name);
     if (showScalarTitle || subtitle || numberVal) {
         const summary = headText.createDiv({ cls: "logger-summary" });
-        if (showScalarTitle) summary.createSpan({ text: rawTitle! });
+        if (showScalarTitle && rawTitle) summary.createSpan({ text: rawTitle });
         if (numberVal) {
             summary.createSpan({ cls: "logger-summary-value", text: numberVal });
             if (unitVal) summary.createSpan({ cls: "secondary", text: unitVal });
@@ -170,18 +170,16 @@ export const logger: BlockRenderer = (el, fields, { assets }) => {
     // CapIt stickers: 1 -> right of header; >1 -> gallery grid below time
     if (capits.length === 1) {
         const box = head.createSpan({ cls: "logger-capit-single" });
-        const img = box.createEl("img", { attr: { src: capits[0].url, alt: "" } });
-        if (capits[0].angle !== 0) img.style.transform = `rotate(${capits[0].angle.toFixed(1)}deg)`;
-        img.style.cursor = "zoom-in";
+        const img = box.createEl("img", { cls: "bn-zoomable", attr: { src: capits[0].url, alt: "" } });
+        if (capits[0].angle !== 0) img.setCssProps({ transform: `rotate(${capits[0].angle.toFixed(1)}deg)` });
         img.addEventListener("click", () => openImageLightbox(capits[0].url));
     } else if (capits.length > 1) {
         const cols = Math.min(5, Math.max(1, capits.length));
         const grid = headText.createDiv({ cls: "logger-capits" });
-        grid.style.setProperty("--columns", String(cols));
+        grid.setCssProps({ "--columns": String(cols) });
         for (const c of capits) {
-            const img = grid.createEl("img", { attr: { src: c.url, alt: "" } });
-            if (c.angle !== 0) img.style.transform = `rotate(${c.angle.toFixed(1)}deg)`;
-            img.style.cursor = "zoom-in";
+            const img = grid.createEl("img", { cls: "bn-zoomable", attr: { src: c.url, alt: "" } });
+            if (c.angle !== 0) img.setCssProps({ transform: `rotate(${c.angle.toFixed(1)}deg)` });
             img.addEventListener("click", () => openImageLightbox(c.url));
         }
     }
@@ -249,7 +247,7 @@ function renderFieldValue(parent: HTMLElement, def: FieldDefinition, entry: Fiel
         const color = def.optionColors?.[opt];
         if (color && isSafeCssColor(color)) {
             const dot = span.createSpan({ cls: "lf-dot" });
-            dot.style.background = color.trim();
+            dot.setCssProps({ background: color.trim() });
         }
         span.appendText(opt);
     };

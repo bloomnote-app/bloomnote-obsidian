@@ -191,10 +191,8 @@ body.theme-dark .bn-container a.block:hover {
 
 /* Countdown: compatibility fallback for 1lh ring sizing and missing dueDate */
 .bn-container .cd-left .ring {
-    width: calc(1.35em * 1.5);
-    height: calc(1.35em * 1.5);
-    width: var(--bn-countdown-ring);
-    height: var(--bn-countdown-ring);
+    width: var(--bn-countdown-ring, calc(1.35em * 1.5));
+    height: var(--bn-countdown-ring, calc(1.35em * 1.5));
 }
 
 .bn-container .cd-days:empty {
@@ -315,6 +313,18 @@ body.theme-dark .bn-container a.block:hover {
     display: block;
 }
 
+.bn-container .bn-weather-sun {
+    color: #FF9500;
+}
+
+.bn-container .bn-weather-precip {
+    color: #4A90E2;
+}
+
+.bn-container .bn-weather-muted {
+    color: var(--secondary);
+}
+
 .bn-container .weather-hourly .weather-hours {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -398,6 +408,10 @@ body.theme-dark .bn-container a.block:hover {
 }
 
 /* Media / Music / Podcast cards */
+.bn-container .media-card.is-music {
+    --bn-music-shadow: color-mix(in srgb, var(--music-secondary, var(--secondary)) var(--bn-music-shadow-opacity), transparent);
+}
+
 .bn-container .media-art {
     position: relative;
     overflow: hidden;
@@ -542,7 +556,8 @@ body.theme-dark .bn-container a.block:hover {
 }
 
 /* Image / Collage / Slide interactive controls & lightbox */
-.bn-container .image-block img {
+.bn-container .image-block img,
+.bn-container img.bn-zoomable {
     cursor: zoom-in;
 }
 
@@ -777,6 +792,10 @@ body.theme-dark.bn-sketch-invert .bn-container .sketch-img {
     gap: 4px;
     padding: 4px 0;
     font-size: 12px;
+}
+
+.bn-container .route-count {
+    font-size: 11px;
 }
 
 .bn-container .route-stops.is-collapsed {

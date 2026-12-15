@@ -23,7 +23,7 @@ export const task: BlockRenderer = async (el, fields, { app, sourcePath, compone
 
     const row = el.createDiv({ cls: checked ? "task done" : "task" });
     if (indent > 0) {
-        row.style.marginLeft = `${indent * 20}px`;
+        row.setCssProps({ "margin-left": `${indent * 20}px` });
     }
     taskBox(row, checked);
 

@@ -110,32 +110,32 @@ export const music: BlockRenderer = (el, fields, { assets }) => {
 
     const card: HTMLElement = safeUrl
         ? el.createEl("a", {
-              cls: "block media-card",
+              cls: "block media-card is-music",
               attr: { href: safeUrl, target: "_blank", rel: "noopener" },
           })
-        : el.createDiv({ cls: "block media-card" });
+        : el.createDiv({ cls: "block media-card is-music" });
 
-    card.style.setProperty(
-        "--bn-music-shadow",
-        "color-mix(in srgb, var(--music-secondary, var(--secondary)) var(--bn-music-shadow-opacity), transparent)"
-    );
+    const cardProps: Record<string, string> = {};
     if (bg) {
-        card.style.setProperty("--media-background", bg);
-        card.style.background = bg;
+        cardProps["--media-background"] = bg;
+        cardProps.background = bg;
     }
     if (secondary) {
-        card.style.setProperty("--music-secondary", secondary);
+        cardProps["--music-secondary"] = secondary;
+    }
+    if (Object.keys(cardProps).length > 0) {
+        card.setCssProps(cardProps);
     }
 
     mediaArt(card, artUrl, "music.note", "🎵");
 
     const text = card.createDiv({ cls: "media-text" });
     const titleEl = text.createDiv({ cls: "media-title", text: title ?? "Music" });
-    if (primary) titleEl.style.color = primary;
+    if (primary) titleEl.setCssProps({ color: primary });
 
     if (album) {
         const subEl = text.createDiv({ cls: "media-sub", text: album });
-        if (secondary) subEl.style.color = secondary;
+        if (secondary) subEl.setCssProps({ color: secondary });
     }
 
     const credits: string[] = [];
@@ -145,7 +145,7 @@ export const music: BlockRenderer = (el, fields, { assets }) => {
     }
     if (credits.length > 0) {
         const footer = text.createDiv({ cls: "media-footer" });
-        if (secondary) footer.style.color = secondary;
+        if (secondary) footer.setCssProps({ color: secondary });
         for (const c of credits) footer.createSpan({ text: c });
     }
 
@@ -154,6 +154,6 @@ export const music: BlockRenderer = (el, fields, { assets }) => {
     }
     if (notes) {
         const n = text.createDiv({ cls: "media-notes", text: notes });
-        if (secondary) n.style.color = secondary;
+        if (secondary) n.setCssProps({ color: secondary });
     }
 };

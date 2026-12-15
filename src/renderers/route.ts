@@ -258,11 +258,10 @@ export const route: BlockRenderer = async (el, fields, { assets }) => {
     merge.setAttr("aria-expanded", String(isExpand));
     const chevron = merge.createSpan();
     sfIcon(chevron, "arrow.trianglehead.merge", "⌄");
-    const countLabel = merge.createSpan({
-        cls: "secondary",
+    merge.createSpan({
+        cls: "secondary route-count",
         text: `${stops.length} ${stops.length === 1 ? "stop" : "stops"}`,
     });
-    countLabel.style.fontSize = "11px";
 
     const stopsContainer = wrap.createDiv({ cls: isExpand ? "route-stops" : "route-stops is-collapsed" });
     const toggleStops = () => {

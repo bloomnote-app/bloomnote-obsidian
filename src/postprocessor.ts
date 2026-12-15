@@ -154,8 +154,7 @@ export function createPortablePostProcessor(
             if ((match.kind === "collage" || match.kind === "slide") && match.imageGroup) {
                 const firstImgLine = match.imageGroup.images[0]?.line ?? match.startLine;
                 if (info.lineStart <= firstImgLine && info.lineEnd >= firstImgLine) {
-                    const host = document.createElement("div");
-                    host.className = "bn-container";
+                    const host = createDiv({ cls: "bn-container" });
                     const rendered = await renderPortableMatch(host, match, renderCtx);
                     if (rendered) {
                         el.empty();
@@ -176,8 +175,7 @@ export function createPortablePostProcessor(
 
             // Other portable blocks: anchor on `match.startLine` when this section is solely this block
             if (info.lineStart === match.startLine && info.lineEnd <= match.endLine) {
-                const host = document.createElement("div");
-                host.className = "bn-container";
+                const host = createDiv({ cls: "bn-container" });
                 const rendered = await renderPortableMatch(host, match, renderCtx);
                 if (rendered) {
                     el.empty();
@@ -222,8 +220,7 @@ async function enhanceDetachedElement(el: HTMLElement, ctx: RenderContext): Prom
         const href = a.getAttribute("href") ?? "";
         const pageId = nestedPageIdFromLink(href);
         if (pageId) {
-            const host = document.createElement("div");
-            host.className = "bn-container";
+            const host = createDiv({ cls: "bn-container" });
             await RENDERERS.nestedpage(
                 host,
                 SchemaBody.fromEntries({ pageId, title: a.textContent?.trim() || "Untitled" }),
@@ -271,7 +268,7 @@ function enhanceTaskList(
         const checked = checkbox ? checkbox.checked : info.checked;
         // Insert before any nested <ul>/<ol> so chips appear right under this item's text
         const nestedList = li.querySelector(":scope > ul, :scope > ol");
-        const tempHost = document.createElement("div");
+        const tempHost = createDiv();
         appendTaskMetadata(tempHost, info.meta, checked, false);
         const chipRow = tempHost.firstElementChild;
         if (chipRow) {

@@ -4,7 +4,7 @@ import { createSvgEl, sfIcon } from "./icons";
 import { safeHttpUrl } from "./assets";
 
 let ringGradientSeq = 0;
-let activeAudioEl: HTMLAudioElement | null = null;
+let activeAudioEl: HTMLMediaElement | null = null;
 
 /** Registers a media element so it pauses when the note closes or another Bloomnote audio plays. */
 export function registerManagedMedia(
@@ -17,7 +17,7 @@ export function registerManagedMedia(
             if (activeAudioEl && activeAudioEl !== media && !activeAudioEl.paused) {
                 activeAudioEl.pause();
             }
-            activeAudioEl = media as HTMLAudioElement;
+            activeAudioEl = media;
         });
     }
     if (ctx) {
@@ -264,9 +264,7 @@ export function fileCard(parent: HTMLElement, opts: FileCardOpts): HTMLDivElemen
 }
 
 function createSpanFallback(symbol: string): HTMLSpanElement {
-    const thumb = document.createElement("span");
-    thumb.className = "file-thumb";
-    thumb.setAttribute("aria-hidden", "true");
+    const thumb = createSpan({ cls: "file-thumb", attr: { "aria-hidden": "true" } });
     sfIcon(thumb, symbol, "📄");
     return thumb;
 }
@@ -387,30 +385,25 @@ export function closeImageLightbox(): void {
 export function openImageLightbox(src: string, caption?: string | null): void {
     closeImageLightbox();
 
-    const overlay = document.createElement("div");
-    overlay.className = "bn-lightbox";
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
+    const overlay = document.body.createDiv({
+        cls: "bn-lightbox",
+        attr: { role: "dialog", "aria-modal": "true" },
+    });
 
-    const closeBtn = document.createElement("button");
-    closeBtn.className = "bn-lightbox-close";
-    closeBtn.type = "button";
-    closeBtn.setAttribute("aria-label", "Close");
-    closeBtn.textContent = "×";
+    const closeBtn = overlay.createEl("button", {
+        cls: "bn-lightbox-close",
+        text: "×",
+        attr: { type: "button", "aria-label": "Close" },
+    });
 
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = caption ?? "";
+    const img = overlay.createEl("img", {
+        attr: { src, alt: caption ?? "" },
+    });
     img.addEventListener("click", (e) => e.stopPropagation());
 
-    overlay.appendChild(closeBtn);
-    overlay.appendChild(img);
     if (caption && caption.trim()) {
-        const cap = document.createElement("div");
-        cap.className = "bn-lightbox-caption";
-        cap.textContent = caption;
+        const cap = overlay.createDiv({ cls: "bn-lightbox-caption", text: caption });
         cap.addEventListener("click", (e) => e.stopPropagation());
-        overlay.appendChild(cap);
     }
 
     const cleanup = () => {
@@ -428,5 +421,4 @@ export function openImageLightbox(src: string, caption?: string | null): void {
         cleanup();
     });
     document.addEventListener("keydown", onKey);
-    document.body.appendChild(overlay);
 }

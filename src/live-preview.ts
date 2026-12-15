@@ -32,8 +32,7 @@ class PortableBlockWidget extends WidgetType {
     }
 
     toDOM(): HTMLElement {
-        const container = document.createElement("div");
-        container.className = "bn-container bn-lp-widget";
+        const container = createDiv({ cls: "bn-container bn-lp-widget" });
         this.rootEl = container;
         this.component = new Component();
         this.component.load();
@@ -87,8 +86,8 @@ class TaskMetaWidget extends WidgetType {
     }
 
     toDOM(): HTMLElement {
-        const wrap = document.createElement("div");
-        wrap.style.marginLeft = `${this.indentPx + 24}px`;
+        const wrap = createDiv();
+        wrap.setCssProps({ "margin-left": `${this.indentPx + 24}px` });
         appendTaskMetadata(wrap, this.meta, this.checked, false);
         return wrap;
     }

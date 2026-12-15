@@ -132,7 +132,7 @@ export class SchemaBody {
         if (v === undefined) return null;
         if (v.startsWith('"')) {
             try {
-                const parsed = JSON.parse(v);
+                const parsed: unknown = JSON.parse(v);
                 if (typeof parsed === "string") return parsed;
             } catch {
                 // fall through to raw string

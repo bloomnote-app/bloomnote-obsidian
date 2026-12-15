@@ -57,10 +57,8 @@ export const capit: BlockRenderer = async (el, fields, { app, sourcePath, assets
     if (url) {
         const side = capitSidePx(payload.displaySize);
         const frame = row.createSpan({ cls: "capit-frame" });
-        frame.style.width = `${side}px`;
-        frame.style.height = `${side}px`;
-        const img = frame.createEl("img", { attr: { src: url, alt: payload.name ?? "" } });
-        img.style.cursor = "zoom-in";
+        frame.setCssProps({ width: `${side}px`, height: `${side}px` });
+        const img = frame.createEl("img", { cls: "bn-zoomable", attr: { src: url, alt: payload.name ?? "" } });
         img.addEventListener("click", () => openImageLightbox(url, noteText || payload.name));
     }
 

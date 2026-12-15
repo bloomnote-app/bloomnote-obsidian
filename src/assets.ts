@@ -77,7 +77,7 @@ export class AssetResolver {
 
     open(ref: string | null | undefined): void {
         const f = this.file(ref);
-        if (f) this.app.workspace.openLinkText(f.path, this.sourcePath, false);
+        if (f) void this.app.workspace.openLinkText(f.path, this.sourcePath, false);
     }
 
     private findCaseInsensitive(targetPath: string): TFile | null {

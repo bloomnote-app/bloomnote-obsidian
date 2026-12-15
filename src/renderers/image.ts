@@ -80,8 +80,10 @@ export function renderImageGroup(
     if (sizeRatio < 1) {
         const innerPadding = mode === "collage" || mode === "slide" ? 5 : 0;
         const adjustment = 2 * innerPadding * (1 - sizeRatio);
-        wrap.style.setProperty("--image-width", `${sizeRatio * 100}%`);
-        wrap.style.setProperty("--image-adjustment", `${adjustment}px`);
+        wrap.setCssProps({
+            "--image-width": `${sizeRatio * 100}%`,
+            "--image-adjustment": `${adjustment}px`,
+        });
     }
 
     if (mode === "collage" && items.length > 0) {
@@ -260,7 +262,7 @@ function appendMedia(
             attr: { src: item.url, alt: item.description ?? "" },
         });
         if (item.opacity !== null && item.opacity < 1) {
-            img.style.opacity = String(Math.max(0, item.opacity));
+            img.setCssProps({ opacity: String(Math.max(0, item.opacity)) });
         }
         img.addEventListener("click", () => openImageLightbox(item.url, item.description));
         return;

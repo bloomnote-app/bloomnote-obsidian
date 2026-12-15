@@ -277,14 +277,16 @@ export const weather: BlockRenderer = async (el, fields, { assets, settings }) =
             const start = pos(day.lowTemperatureC);
             const end = Math.max(start, pos(day.highTemperatureC));
             const fill = bar.createSpan();
-            fill.style.setProperty("--left", `${start * 100}%`);
-            fill.style.setProperty("--width", `${(end - start) * 100}%`);
-            fill.style.background = buildForecastGradient(day.lowTemperatureC, day.highTemperatureC);
+            fill.setCssProps({
+                "--left": `${start * 100}%`,
+                "--width": `${(end - start) * 100}%`,
+                background: buildForecastGradient(day.lowTemperatureC, day.highTemperatureC),
+            });
 
             if (snapshot.current && isSameDay(snapshot.current.date, day.date)) {
                 const markerPos = Math.min(end, Math.max(start, pos(snapshot.current.temperatureC)));
                 const dot = bar.createEl("i");
-                dot.style.setProperty("--position", `${markerPos * 100}%`);
+                dot.setCssProps({ "--position": `${markerPos * 100}%` });
             }
 
             range.createSpan({ cls: "weather-high", text: formatTemp(day.highTemperatureC, useF) });

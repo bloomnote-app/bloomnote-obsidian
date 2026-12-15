@@ -332,9 +332,9 @@ function renderWorkoutCard(el: HTMLElement, w: ResolvedWorkout, routeSegments: R
         metrics.forEach((m, index) => {
             if (m.value === null) return;
             const cell = grid.createSpan();
-            cell.style.gridArea = `${(index % 2) + 1} / ${Math.floor(index / 2) + 1}`;
+            cell.setCssProps({ "grid-area": `${(index % 2) + 1} / ${Math.floor(index / 2) + 1}` });
             const ic = cell.createSpan();
-            ic.style.color = m.colorVar;
+            ic.setCssProps({ color: m.colorVar });
             sfIcon(ic, m.icon, m.fallback);
             cell.createEl("b", { text: m.value });
         });
@@ -397,7 +397,7 @@ function renderSleepCard(el: HTMLElement, s: ResolvedSleep): void {
             if (st.seconds <= 0) {
                 bar.addClass("is-zero");
             } else {
-                bar.style.width = `${pct.toFixed(1)}%`;
+                bar.setCssProps({ width: `${pct.toFixed(1)}%` });
             }
 
             const label = row.createSpan({ cls: "sleep-stage-label" });

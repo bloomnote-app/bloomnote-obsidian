@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   build-and-release:
@@ -39,6 +41,15 @@ jobs:
           MANIFEST_VER="$(node -p "require('./manifest.json').version")"
           echo "Tag: $TAG, Manifest: $MANIFEST_VER"
           test "$TAG" = "$MANIFEST_VER"
+
+      - name: Attest build provenance
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/')

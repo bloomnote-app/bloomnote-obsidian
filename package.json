@@ -1,6 +1,6 @@
 {
     "name": "bloomnote-blocks",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Obsidian plugin that renders Bloomnote exported markdown (bn: fences and portable HTML-comment blocks) using Bloomnote's HTML export styles",
     "main": "main.js",
     "scripts": {
@@ -16,6 +16,8 @@
     ],
     "license": "MIT",
     "devDependencies": {
+        "@codemirror/state": "^6.0.0",
+        "@codemirror/view": "^6.0.0",
         "esbuild": "^0.24.0",
         "obsidian": "^1.7.2",
         "tslib": "^2.8.0",
