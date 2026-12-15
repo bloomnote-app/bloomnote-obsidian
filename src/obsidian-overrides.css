@@ -1,0 +1,957 @@
+/* ==========================================================================
+   Obsidian-specific integration & interactive polish for Bloomnote Blocks.
+   Appended after the auto-synced Bloomnote HTML export stylesheet by
+   scripts/sync_html_styles.py.
+   ========================================================================== */
+
+/* Container reset so Obsidian's markdown styles never leak into cards */
+.bn-container {
+    --note-body-size: 15px;
+    --note-caption-size: 12px;
+    --card-body-size: 14px;
+    --note-title-size: 28px;
+    --note-subtitle-size: 24px;
+    --note-heading-size: 20px;
+    --note-subheading-size: 18px;
+    --block-radius: 12px;
+    --countdown-number-font: Impact, "Arial Narrow", -apple-system, BlinkMacSystemFont, sans-serif;
+
+    color: var(--text);
+    font-size: var(--note-body-size);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+.bn-container *,
+.bn-container *::before,
+.bn-container *::after {
+    box-sizing: border-box;
+}
+
+/* Surface override option: blend cards into Obsidian's theme surface */
+body.bn-surface-obsidian .bn-container,
+body.theme-dark.bn-surface-obsidian .bn-container {
+    --bg: var(--background-primary, #FFFFFF);
+    --card: var(--background-secondary, #F9F9F9);
+    --text: var(--text-normal, #000000);
+    --secondary: var(--text-muted, rgba(60, 60, 67, 0.6));
+    --separator: var(--background-modifier-border, rgba(60, 60, 67, 0.29));
+}
+
+/* Tint override option: follow Obsidian's accent color */
+body.bn-theme-obsidian .bn-container,
+body.theme-dark.bn-theme-obsidian .bn-container {
+    --tint: var(--interactive-accent, #495976);
+    --tint-faint: color-mix(in srgb, var(--tint) 8%, transparent);
+    --tint-soft: color-mix(in srgb, var(--tint) 20%, transparent);
+    --tag-bg: color-mix(in srgb, var(--tint) 20%, transparent);
+}
+
+/* Hide metadata-only fences cleanly without empty block gaps */
+.bn-container.bn-hidden,
+.bn-hidden {
+    display: none !important;
+}
+
+.el-pre:has(> .bn-container.bn-hidden),
+.cm-preview-code-block:has(.bn-container.bn-hidden) {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+}
+
+/* Live Preview widget wrapper */
+.bn-lp-widget {
+    display: block;
+    margin: 4px 0;
+}
+
+/* Neutralize Obsidian's default markdown element overrides inside cards */
+.markdown-rendered .bn-container img,
+.cm-content .bn-container img {
+    margin: 0;
+    max-width: 100%;
+    cursor: default;
+}
+
+.markdown-rendered .bn-container p,
+.cm-content .bn-container p {
+    margin: 0;
+}
+
+.markdown-rendered .bn-container a,
+.cm-content .bn-container a {
+    text-decoration: none;
+    background-image: none;
+    padding-inline-end: 0;
+}
+
+.markdown-rendered .bn-container a.external-link,
+.cm-content .bn-container a.external-link {
+    background-image: none;
+    padding-inline-end: 0;
+}
+
+.markdown-rendered .bn-container a.block,
+.cm-content .bn-container a.block {
+    color: inherit;
+    text-decoration: none;
+}
+
+.markdown-rendered .bn-container button,
+.cm-content .bn-container button {
+    box-shadow: none;
+    height: auto;
+    line-height: inherit;
+}
+
+.markdown-rendered .bn-container hr,
+.cm-content .bn-container hr {
+    background: transparent;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+    height: 0;
+}
+
+/* Inline Lucide/SVG icons inside Bloomnote cards */
+.bn-container .bn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    line-height: 1;
+}
+
+.bn-container .bn-icon > svg {
+    width: 1em;
+    height: 1em;
+    display: block;
+}
+
+.bn-container .bn-tint {
+    color: var(--tint);
+}
+
+/* Interactive clickable cards */
+.bn-container .bn-clickable,
+.bn-container a.block {
+    cursor: pointer;
+    transition: filter 120ms ease, background-color 120ms ease, transform 120ms ease;
+}
+
+.bn-container .bn-clickable:hover,
+.bn-container a.block:hover {
+    filter: brightness(0.97);
+}
+
+body.theme-dark .bn-container .bn-clickable:hover,
+body.theme-dark .bn-container a.block:hover {
+    filter: brightness(1.08);
+}
+
+.bn-container .bn-clickable:focus-visible,
+.bn-container a.block:focus-visible {
+    outline: 2px solid var(--tint);
+    outline-offset: 2px;
+}
+
+/* Cover polish: readable overlay + background mode preview */
+.bn-container .cover {
+    margin: 0 0 12px;
+}
+
+.bn-container .cover-title {
+    white-space: nowrap;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.bn-container .cover-title.black {
+    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.45);
+}
+
+.bn-container .cover.cover-background {
+    height: 120px;
+}
+
+.bn-container .cover.cover-background img {
+    height: 100%;
+    filter: blur(14px) saturate(1.1);
+    transform: scale(1.12);
+}
+
+.bn-container .cover.cover-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--bg) 35%, transparent);
+    pointer-events: none;
+}
+
+/* Countdown: compatibility fallback for 1lh ring sizing and missing dueDate */
+.bn-container .cd-left .ring {
+    width: calc(1.35em * 1.5);
+    height: calc(1.35em * 1.5);
+    width: var(--bn-countdown-ring);
+    height: var(--bn-countdown-ring);
+}
+
+.bn-container .cd-days:empty {
+    display: none;
+}
+
+/* Divider emoji strip: prevent tall overflow */
+.bn-container .divider-emoji > span > .bn-icon {
+    color: var(--tint);
+    font-size: var(--bn-divider-icon);
+}
+
+/* LaTeX: allow horizontal scroll for wide display equations */
+.bn-container .block.latex {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px var(--bn-formula-padding);
+}
+
+.bn-container .block.latex mjx-container {
+    margin: 0 !important;
+}
+
+/* Location card: subtle grid backdrop + clean "Open in Maps" chip */
+.bn-container .map-strip {
+    position: relative;
+    background-color: var(--gray5);
+    background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--separator) 35%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--separator) 35%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    padding-bottom: var(--bn-map-title-height);
+    flex-direction: column;
+    gap: 2px;
+}
+
+.bn-container .map-strip .map-pin {
+    font-size: var(--bn-map-fallback-symbol);
+    color: var(--tint);
+}
+
+.bn-container .map-coords {
+    font-size: 11px;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.bn-container .map-open-link {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter: blur(8px);
+    color: var(--tint);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    z-index: 2;
+}
+
+.bn-container .map-open-link:hover {
+    background: var(--card);
+}
+
+.bn-container .map-sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bn-container .map-sub-title {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bn-container .map-sub-detail {
+    color: var(--secondary);
+    font-size: var(--note-caption-size);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Mood card: crisp face badge + optional valence/label layout */
+.bn-container .mood-face-emoji {
+    width: var(--bn-mood-face);
+    height: var(--bn-mood-face);
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    line-height: 1;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tint) 10%, transparent);
+}
+
+/* Weather: crisp dual-tone icons & scrollable hourly on narrow viewports */
+.bn-container .weather-symbol,
+.bn-container .forecast-symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+.bn-container .weather-city .weather-symbol {
+    width: 1.15em;
+    height: 1.15em;
+}
+
+.bn-container .weather-symbol > svg,
+.bn-container .forecast-symbol > svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.bn-container .weather-hourly .weather-hours {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+}
+
+.bn-container .weather-hour {
+    flex: none;
+    min-width: 44px;
+    font-variant-numeric: tabular-nums;
+}
+
+.bn-container .weather-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bn-container .weather-label > .weather-label-date {
+    margin-left: auto;
+    float: none;
+}
+
+.bn-container .weather-unavailable {
+    color: var(--secondary);
+    font-size: var(--card-body-size);
+    margin-top: 4px;
+}
+
+/* Health: workout icon sizing, metric icon colors & SVG route */
+.bn-container .workout-icon {
+    color: var(--health-move);
+    font-size: var(--bn-workout-icon);
+}
+
+.bn-container .workout-metrics > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.bn-container .workout-metrics .bn-icon {
+    font-size: 14px;
+}
+
+.bn-container .workout-steps {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--note-caption-size);
+    font-weight: 700;
+    color: var(--health-move);
+    margin-bottom: var(--bn-workout-section-gap);
+}
+
+.bn-container .health-date,
+.bn-container .health-foot > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.bn-container .sleep-bed {
+    color: var(--health-move);
+    font-size: 1em;
+}
+
+.bn-container .sleep-bar {
+    min-width: 4px;
+}
+
+.bn-container .sleep-bar.is-zero {
+    min-width: 0;
+    width: 0 !important;
+}
+
+.bn-container .sleep-stage-label {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Media / Music / Podcast cards */
+.bn-container .media-art {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary);
+    font-size: 24px;
+}
+
+.bn-container .media-art > img {
+    position: relative;
+    z-index: 1;
+}
+
+.bn-container .media-art > .media-art-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bn-container .media-art.has-image > .media-art-fallback {
+    display: none;
+}
+
+.bn-container .media-notes {
+    font-size: var(--note-caption-size);
+    color: var(--secondary);
+    margin-top: 4px;
+    white-space: pre-wrap;
+}
+
+/* Voice card: interactive waveform, play/pause indicator & seekable cues */
+.bn-container .voice {
+    flex-wrap: wrap;
+}
+
+.bn-container .voice-wave {
+    position: relative;
+    border-radius: 8px;
+}
+
+.bn-container button.voice-wave:hover {
+    background: color-mix(in srgb, var(--tint) 10%, transparent);
+}
+
+.bn-container .voice-wave-badge {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 120ms ease;
+}
+
+.bn-container button.voice-wave:hover .voice-wave-badge,
+.bn-container button.voice-wave[aria-pressed="true"] .voice-wave-badge,
+.bn-container button.voice-wave.no-wave .voice-wave-badge {
+    opacity: 1;
+}
+
+.bn-container .voice-wave-badge > span {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--card) 85%, transparent);
+    color: var(--tint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+
+.bn-container .voice audio.voice-controls {
+    display: block;
+    width: 100%;
+    height: 32px;
+    margin-top: 6px;
+}
+
+.bn-container .voice-transcript {
+    margin-top: 4px;
+}
+
+.bn-container .voice-transcript summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    user-select: none;
+}
+
+.bn-container .voice-transcript summary::-webkit-details-marker {
+    display: none;
+}
+
+.bn-container .voice-transcript summary::before {
+    content: "▸";
+    display: inline-block;
+    transition: transform 140ms ease;
+    color: var(--tint);
+}
+
+.bn-container .voice-transcript[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.bn-container .voice-cue {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 4px;
+    border-radius: 6px;
+}
+
+.bn-container .voice-cue + .voice-cue {
+    margin-top: 2px;
+}
+
+.bn-container .voice-cue.bn-clickable:hover {
+    background: color-mix(in srgb, var(--tint) 10%, transparent);
+    filter: none;
+}
+
+.bn-container .voice-cue-time {
+    flex: none;
+    font-size: var(--note-caption-size);
+    font-variant-numeric: tabular-nums;
+    color: var(--tint);
+    font-weight: 600;
+}
+
+.bn-container .voice-cue-text {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Image / Collage / Slide interactive controls & lightbox */
+.bn-container .image-block img {
+    cursor: zoom-in;
+}
+
+.bn-container .image-desc {
+    margin-top: 6px;
+    font-size: var(--note-caption-size);
+    color: var(--secondary);
+    text-align: center;
+    white-space: pre-wrap;
+}
+
+.bn-container .bn-slide-wrap {
+    position: relative;
+}
+
+.bn-container .bn-slide-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.45);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 150ms ease, background-color 150ms ease;
+}
+
+.bn-container .bn-slide-wrap:hover .bn-slide-nav,
+.bn-container .bn-slide-nav:focus-visible {
+    opacity: 1;
+}
+
+.bn-container .bn-slide-nav:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.bn-container .bn-slide-nav.prev {
+    left: 12px;
+}
+
+.bn-container .bn-slide-nav.next {
+    right: 12px;
+}
+
+.bn-container .bn-slide-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+.bn-container .bn-slide-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    border: 0;
+    padding: 0;
+    background: var(--secondary);
+    opacity: 0.35;
+    cursor: pointer;
+    transition: width 160ms ease, opacity 160ms ease, background-color 160ms ease;
+}
+
+.bn-container .bn-slide-dot.active {
+    width: 18px;
+    background: var(--tint);
+    opacity: 1;
+}
+
+/* Lightbox modal appended to document.body */
+.bn-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.86);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    cursor: zoom-out;
+}
+
+.bn-lightbox img {
+    max-width: min(92vw, 1200px);
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+    cursor: default;
+}
+
+.bn-lightbox-caption {
+    margin-top: 12px;
+    max-width: min(90vw, 720px);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    text-align: center;
+    white-space: pre-wrap;
+}
+
+.bn-lightbox-close {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bn-lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+/* Link card: fallback icons & non-link card title styling */
+.bn-container .link-image-fallback,
+.bn-container .link-accessory {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary);
+    font-size: 22px;
+}
+
+.bn-container .link-title {
+    font-weight: 500;
+}
+
+/* File / PDF card: missing-file indicator & crisp icon */
+.bn-container .file-thumb {
+    font-size: 24px;
+    color: var(--text);
+}
+
+.bn-container .file-missing {
+    color: var(--secondary);
+    font-size: var(--note-caption-size);
+    flex: none;
+}
+
+/* Sketch card: crisp adaptive ink in dark mode when enabled */
+body.theme-dark.bn-sketch-invert .bn-container .sketch-img {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+.bn-container .sketch-placeholder {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--card-body-size);
+    color: var(--secondary);
+}
+
+/* Route card: SVG polyline map, transport pill, collapsible stops */
+.bn-container .route-maplabel {
+    flex-wrap: wrap;
+}
+
+.bn-container .route-head-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    font-size: var(--note-caption-size);
+    font-weight: 500;
+    color: var(--secondary);
+}
+
+.bn-container .route-transport-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--bn-route-tint);
+    color: var(--tint);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bn-container .route-maplink {
+    font-size: var(--note-caption-size);
+    font-weight: 600;
+    color: var(--tint);
+}
+
+.bn-container .route-svg-map {
+    width: 100%;
+    height: var(--bn-route-map-height);
+    margin-top: var(--bn-route-header-gap);
+    border-radius: var(--block-radius);
+    background-color: color-mix(in srgb, var(--text) 4%, transparent);
+    background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--separator) 28%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--separator) 28%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.bn-container .route-svg-map svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.bn-container .route-merge {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 0;
+    font-size: 12px;
+}
+
+.bn-container .route-stops.is-collapsed {
+    display: none;
+}
+
+.bn-container .route-merge.is-collapsed .bn-icon {
+    transform: rotate(0deg);
+}
+
+.bn-container .route-merge:not(.is-collapsed) .bn-icon {
+    transform: rotate(180deg);
+}
+
+.bn-container .route-check-time {
+    margin-top: 4px;
+}
+
+/* Logger card: summary metric, switch colors & location/link fields */
+.bn-container .logger-icon {
+    color: var(--tint);
+}
+
+.bn-container .logger-summary {
+    margin-top: 4px;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: var(--card-body-size);
+}
+
+.bn-container .logger-summary-value {
+    font-weight: 700;
+    color: var(--tint);
+}
+
+.bn-container .lf-switch-on {
+    color: #34C759;
+    font-weight: 700;
+}
+
+.bn-container .lf-switch-off {
+    color: #FF3B30;
+    font-weight: 700;
+}
+
+.bn-container .logger-link-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--tint) 15%, transparent);
+    color: var(--tint);
+    font-weight: 700;
+}
+
+.bn-container .logger-map {
+    min-height: 70px;
+}
+
+.bn-container .logger-map .map-strip {
+    height: 70px;
+}
+
+/* Nested page card: subtle unlinked state */
+.bn-container .nested-icon {
+    color: var(--tint);
+}
+
+.bn-container .nested-chevron.is-unlinked {
+    opacity: 0.38;
+}
+
+/* Placeholder card icon tint */
+.bn-container .placeholder-symbol {
+    color: var(--tint);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--bn-placeholder-icon);
+}
+
+/* Task block & portable Reading View task metadata chips */
+.bn-container .task {
+    margin: 4px 0;
+}
+
+.bn-task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.bn-task-meta .bn-task-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--bn-task-tint, var(--interactive-accent, #495976));
+}
+
+.bn-task-meta .bn-task-chip svg {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bn-task-meta .bn-task-chip.overdue {
+    color: #DE4C4F;
+    font-weight: 600;
+}
+
+.bn-task-priority {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.bn-task-priority.priority-low {
+    color: #5E9CE6;
+}
+
+.bn-task-priority.priority-medium {
+    color: #E69D28;
+}
+
+.bn-task-priority.priority-high {
+    color: #E8652B;
+}
+
+.bn-task-priority.priority-urgent {
+    color: #DE4C4F;
+}
+
+/* Portable Reading View helpers */
+.bn-headerless-table > thead {
+    display: none;
+}
+
+.bn-sized-image {
+    margin: 8px auto;
+}
+
+.bn-sized-image img {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* Responsive adjustments for mobile Obsidian */
+@media (max-width: 480px) {
+    .bn-container .countdown {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .bn-container .forecast-day {
+        grid-template-columns: 44px 1fr auto 1fr minmax(0, 145px);
+    }
+
+    .bn-container .capit {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
