@@ -21,11 +21,13 @@ export type BloomnoteThemeId =
 
 export type CardSurfaceMode = "bloomnote" | "obsidian";
 export type TemperatureUnitPref = "auto" | "celsius" | "fahrenheit";
+export type MapTileProvider = "osm" | "hot" | "topo" | "off";
 
 export interface BloomnoteSettings {
     theme: BloomnoteThemeId;
     surface: CardSurfaceMode;
     temperatureUnit: TemperatureUnitPref;
+    mapTiles: MapTileProvider;
     renderPortableBlocks: boolean;
     renderStandaloneFileLinks: boolean;
     invertSketchesInDarkMode: boolean;
@@ -35,6 +37,7 @@ export const DEFAULT_SETTINGS: BloomnoteSettings = {
     theme: "theme0",
     surface: "bloomnote",
     temperatureUnit: "auto",
+    mapTiles: "osm",
     renderPortableBlocks: true,
     renderStandaloneFileLinks: true,
     invertSketchesInDarkMode: true,
@@ -133,6 +136,23 @@ export class BloomnoteSettingTab extends PluginSettingTab {
                     .setValue(this.plugin.settings.temperatureUnit)
                     .onChange(async (value) => {
                         this.plugin.settings.temperatureUnit = value as TemperatureUnitPref;
+                        await this.plugin.saveSettings();
+                    });
+            });
+
+        new Setting(containerEl)
+            .setName("Map tiles")
+            .setDesc(
+                "Load map background tiles for route, location, and workout cards from OpenStreetMap or OpenTopoMap. Choose off to stay strictly offline."
+            )
+            .addDropdown((dd) => {
+                dd.addOption("osm", "OpenStreetMap (standard)")
+                    .addOption("hot", "OpenStreetMap (soft)")
+                    .addOption("topo", "OpenTopoMap (terrain)")
+                    .addOption("off", "Off (offline grid)")
+                    .setValue(this.plugin.settings.mapTiles)
+                    .onChange(async (value) => {
+                        this.plugin.settings.mapTiles = value as MapTileProvider;
                         await this.plugin.saveSettings();
                     });
             });

@@ -237,6 +237,7 @@ body.theme-dark .bn-container a.block:hover {
     position: absolute;
     top: 8px;
     right: 8px;
+    z-index: 3;
     padding: 3px 8px;
     border-radius: 999px;
     background: color-mix(in srgb, var(--card) 88%, transparent);
@@ -768,20 +769,152 @@ body.theme-dark.bn-sketch-invert .bn-container .sketch-img {
     height: var(--bn-route-map-height);
     margin-top: var(--bn-route-header-gap);
     border-radius: var(--block-radius);
+    overflow: hidden;
+}
+
+/* Shared Web Mercator tiled map stage (route, location, workout, logger) */
+.bn-container .bn-map-stage {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
     background-color: color-mix(in srgb, var(--text) 4%, transparent);
     background-image:
         linear-gradient(to right, color-mix(in srgb, var(--separator) 28%, transparent) 1px, transparent 1px),
         linear-gradient(to bottom, color-mix(in srgb, var(--separator) 28%, transparent) 1px, transparent 1px);
     background-size: 28px 28px;
-    padding: 16px;
-    overflow: hidden;
 }
 
-.bn-container .route-svg-map svg {
+.bn-container .bn-map-frame {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: var(--bn-map-w, 960px);
+    height: var(--bn-map-h, 200px);
+    pointer-events: none;
+}
+
+.bn-container .bn-map-tiles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    filter: saturate(0.92) brightness(1.01);
+}
+
+body.theme-dark .bn-container .bn-map-tiles {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.82);
+}
+
+.bn-container .bn-map-tiles img.bn-map-tile,
+.markdown-rendered .bn-container .bn-map-tiles img.bn-map-tile,
+.cm-content .bn-container .bn-map-tiles img.bn-map-tile,
+.bn-container .workout-map .bn-map-tiles img.bn-map-tile {
+    position: absolute;
+    left: var(--bn-tx, 0px);
+    top: var(--bn-ty, 0px);
+    width: 256px;
+    height: 256px;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    opacity: 0;
+    transition: opacity 160ms ease;
+    user-select: none;
+    pointer-events: none;
+}
+
+.bn-container .bn-map-tiles img.bn-map-tile.is-loaded {
+    opacity: 1;
+}
+
+.bn-container .bn-map-tiles img.bn-map-tile.is-error {
+    display: none;
+}
+
+.bn-container svg.bn-map-overlay {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     display: block;
     overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.bn-container .bn-map-halo {
+    stroke: rgba(255, 255, 255, 0.85);
+}
+
+body.theme-dark .bn-container .bn-map-halo {
+    stroke: rgba(20, 22, 26, 0.88);
+}
+
+.bn-container .bn-map-pin {
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+}
+
+.bn-container .bn-map-pin-bg,
+.bn-container .bn-map-endpoint {
+    stroke: #FFFFFF;
+    stroke-width: 2.2;
+}
+
+body.theme-dark .bn-container .bn-map-pin-bg,
+body.theme-dark .bn-container .bn-map-endpoint {
+    stroke: #1C1C1E;
+}
+
+.bn-container .bn-map-pin-pulse {
+    opacity: 0.24;
+}
+
+.bn-container .bn-map-attribution,
+.markdown-rendered .bn-container a.bn-map-attribution,
+.cm-content .bn-container a.bn-map-attribution {
+    position: absolute;
+    right: 6px;
+    bottom: 5px;
+    z-index: 3;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--card) 78%, transparent);
+    color: var(--secondary);
+    font-size: 9px;
+    line-height: 1.3;
+    backdrop-filter: blur(4px);
+    text-decoration: none;
+}
+
+.bn-container .location-map-stage {
+    height: var(--bn-map-height);
+}
+
+.bn-container .location-map-stage .bn-map-attribution {
+    bottom: calc(var(--bn-map-title-height) + 4px);
+}
+
+.bn-container .map .map-sub {
+    z-index: 3;
+}
+
+.bn-container .workout-map.workout-map-stage {
+    margin-top: 0;
+    height: 132px;
+    border-radius: 0 0 var(--block-radius) var(--block-radius);
+}
+
+.bn-container .logger-map .logger-map-stage {
+    height: 70px;
+}
+
+.bn-container .logger-map .map-sub {
+    z-index: 3;
 }
 
 .bn-container .route-merge {

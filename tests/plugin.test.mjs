@@ -778,3 +778,55 @@ test("countdown singular/plural, altitude 5 styles, and Live Preview CM6 extensi
     const lpInsideLink = ext.spec.create(makeFakeState(true, 10));
     assert.equal(lpInsideLink.length, 1, "Live Preview with cursor inside link block must reveal raw markdown for that block");
 });
+
+test("route, location, and workout maps render OSM/HOT/OpenTopoMap Web Mercator tiles and respect offline mode", async () => {
+    const { plugin, processors } = setupEnvironment();
+    await plugin.onload();
+
+    const run = async (tag, body) => {
+        const el = new MockElement("div");
+        await processors.get(`bn:${tag}`)(body, el, { sourcePath: "All Blocks.md", addChild() {} });
+        return el;
+    };
+
+    const routeBody = [
+        "title: Sai Kung Hike",
+        "transport: walking",
+        'stop.1: {"name":"Sai Wan","coordinate":{"latitude":22.3719,"longitude":114.3731}}',
+        'stop.2: {"name":"Ham Tin","coordinate":{"latitude":22.4112,"longitude":114.3765}}',
+    ].join("\n");
+
+    // 1. Default OpenStreetMap standard tiles
+    plugin.settings.mapTiles = "osm";
+    const routeOsm = await run("route", routeBody);
+    const osmTiles = routeOsm.querySelectorAll("img.bn-map-tile");
+    assert.ok(osmTiles.length >= 2, "OSM route should render Web Mercator map tiles");
+    assert.match(osmTiles[0].getAttribute("src") ?? "", /^https:\/\/tile\.openstreetmap\.org\//);
+    assert.ok(routeOsm.querySelector("svg.bn-map-overlay"), "route should render aligned SVG overlay");
+    assert.ok(routeOsm.querySelector(".bn-map-attribution"), "route should show map attribution");
+
+    // 2. OpenStreetMap soft/humanitarian tiles for location
+    plugin.settings.mapTiles = "hot";
+    const locHot = await run("location", "title: Victoria Harbour\nsubtitle: Hong Kong\nlatitude: 22.2931\nlongitude: 114.1738");
+    const hotTiles = locHot.querySelectorAll("img.bn-map-tile");
+    assert.ok(hotTiles.length >= 2, "HOT location should render map tiles");
+    assert.match(hotTiles[0].getAttribute("src") ?? "", /^https:\/\/[abc]\.tile\.openstreetmap\.fr\/hot\//);
+
+    // 3. OpenTopoMap terrain tiles for workout GPS route
+    plugin.settings.mapTiles = "topo";
+    const workoutTopo = await run("health", "workoutType: Run\nworkoutDuration: 30\nworkoutRoute: ./gps-run.json");
+    const topoTiles = workoutTopo.querySelectorAll("img.bn-map-tile");
+    assert.ok(topoTiles.length >= 2, "OpenTopoMap workout route should render tiles");
+    assert.match(topoTiles[0].getAttribute("src") ?? "", /^https:\/\/[abc]\.tile\.opentopomap\.org\//);
+
+    // 4. Offline mode ("off"): zero tile images, pure SVG fallback
+    plugin.settings.mapTiles = "off";
+    const routeOff = await run("route", routeBody);
+    assert.equal(routeOff.querySelectorAll("img.bn-map-tile").length, 0, "offline mode must not create tile images");
+    assert.ok(routeOff.querySelector(".bn-map-stage.is-offline"), "offline route should mark stage as offline");
+    assert.ok(routeOff.querySelector("svg.bn-map-overlay"), "offline route should still render SVG polyline & pins");
+
+    const locOff = await run("location", "title: Victoria Harbour\nlatitude: 22.2931\nlongitude: 114.1738");
+    assert.equal(locOff.querySelectorAll("img.bn-map-tile").length, 0, "offline location must not create tile images");
+    assert.ok(locOff.querySelector(".map-strip"), "offline location should use grid strip fallback");
+});

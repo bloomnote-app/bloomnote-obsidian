@@ -1,7 +1,7 @@
 {
     "id": "bloomnote-blocks",
     "name": "Bloomnote Blocks",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "minAppVersion": "1.4.0",
     "description": "Render Bloomnote exported Markdown blocks, including cards, collages, voice memos, health rings, weather forecasts, and timed tasks.",
     "author": "Bloomnote",

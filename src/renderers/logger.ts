@@ -2,6 +2,8 @@ import { isSafeCssColor, mapsUrl, safeHttpUrl } from "../assets";
 import { adaptiveDuration, mediumDateTime, parseFlexibleDate } from "../dates";
 import { blockEl, openImageLightbox, placeholderCard } from "../dom";
 import { isEmojiLike, sfIcon } from "../icons";
+import { isValidCoord, renderTiledMap } from "../map-tiles";
+import { MapTileProvider } from "../settings";
 import { BlockRenderer } from "./types";
 
 interface FieldDefinition {
@@ -65,7 +67,7 @@ function stampAngle(id: string): number {
  * `template` snapshots, simple `title`/`subtitle`/`number`/`unit` fields, dot-rail
  * duration ranges, CapIt stickers/stamps, and all 10 custom field types.
  */
-export const logger: BlockRenderer = (el, fields, { assets }) => {
+export const logger: BlockRenderer = (el, fields, { assets, settings }) => {
     if (fields.isPlaceholderOnly) {
         placeholderCard(el, "logger");
         return;
@@ -215,7 +217,7 @@ export const logger: BlockRenderer = (el, fields, { assets }) => {
             if (!entry) {
                 valEl.createSpan({ cls: "secondary", text: "—" });
             } else {
-                renderFieldValue(valEl, def, entry);
+                renderFieldValue(valEl, def, entry, settings.mapTiles ?? "osm");
             }
         }
     }
@@ -240,7 +242,12 @@ function appendLoggerTime(parent: HTMLElement, start: Date, end: Date | null, du
     }
 }
 
-function renderFieldValue(parent: HTMLElement, def: FieldDefinition, entry: FieldValueEntry): void {
+function renderFieldValue(
+    parent: HTMLElement,
+    def: FieldDefinition,
+    entry: FieldValueEntry,
+    mapProvider: MapTileProvider
+): void {
     const addOption = (opt: string) => {
         if (!opt) return;
         const span = parent.createSpan({ cls: "lf-option" });
@@ -364,19 +371,50 @@ function renderFieldValue(parent: HTMLElement, def: FieldDefinition, entry: Fiel
                 parent.createSpan({ cls: "secondary", text: "—" });
                 return;
             }
+            const coord =
+                typeof loc.latitude === "number" &&
+                typeof loc.longitude === "number" &&
+                isValidCoord({ latitude: loc.latitude, longitude: loc.longitude })
+                    ? { latitude: loc.latitude, longitude: loc.longitude }
+                    : null;
             const map = parent.createSpan({ cls: "logger-map" });
-            const strip = map.createDiv({ cls: "map-strip" });
-            sfIcon(strip.createSpan({ cls: "map-pin" }), "mappin.and.ellipse", "📍");
-            if (typeof loc.latitude === "number" && typeof loc.longitude === "number") {
-                strip.createEl("a", {
-                    cls: "map-open-link",
-                    text: "Maps ↗",
-                    attr: {
-                        href: mapsUrl(loc.latitude, loc.longitude, loc.title),
-                        target: "_blank",
-                        rel: "noopener",
-                    },
+            if (coord && mapProvider !== "off") {
+                const mapStage = renderTiledMap(map, {
+                    provider: mapProvider,
+                    stageClass: "logger-map-stage",
+                    frameHeight: 70,
+                    centerOffsetY: -10,
+                    singlePin: coord,
+                    singlePointZoom: 15,
+                    strokeColor: "var(--tint)",
+                    hideAttribution: true,
+                    ariaLabel: loc.title ? `Map of ${loc.title}` : "Location map",
                 });
+                if (mapStage) {
+                    mapStage.createEl("a", {
+                        cls: "map-open-link",
+                        text: "Maps ↗",
+                        attr: {
+                            href: mapsUrl(coord.latitude, coord.longitude, loc.title),
+                            target: "_blank",
+                            rel: "noopener",
+                        },
+                    });
+                }
+            } else {
+                const strip = map.createDiv({ cls: "map-strip" });
+                sfIcon(strip.createSpan({ cls: "map-pin" }), "mappin.and.ellipse", "📍");
+                if (coord) {
+                    strip.createEl("a", {
+                        cls: "map-open-link",
+                        text: "Maps ↗",
+                        attr: {
+                            href: mapsUrl(coord.latitude, coord.longitude, loc.title),
+                            target: "_blank",
+                            rel: "noopener",
+                        },
+                    });
+                }
             }
             map.createSpan({ cls: "map-sub", text: loc.title || loc.subtitle || "Location" });
             return;

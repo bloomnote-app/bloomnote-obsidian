@@ -15,16 +15,16 @@ Source mode stays completely untouched, and moving the cursor into any rendered 
 | `bn:divider` | `regular`, `dash`, `thin`, `thick`, and repeating single-line `emoji` dividers |
 | `bn:countdown` | SVG progress ring, due date, days remaining/elapsed, 23 Bloomnote color presets, and optional background image |
 | `bn:weather` | All 4 styles (`current`, `day`, `forecast` with 7-anchor temperature gradient bars, and `hour`), plus legacy WeatherKit `statics` JSON |
-| `bn:health` | Workouts with SVG GPS routes (`gps-*.json`), sleep stage bars, 70×70 activity rings, and partial activity cards |
+| `bn:health` | Workouts with tiled GPS route maps (`gps-*.json`), sleep stage bars, 70×70 activity rings, and partial activity cards |
 | `bn:music` | Manual, Apple Music flat catalog, and full `song` JSON formats with artwork palette colors and platform badges |
 | `bn:media` / `bn:podcast` | 65×65 cover art cards with category/source badges, track/episode counts, and external links |
 | `bn:voice` | 30-bar edge-faded SVG waveform play button, HTML5 audio playback, metadata, and collapsible transcripts with seekable cues |
 | `bn:image` | `small`/`medium`/`large` width scaling, quadrant collages (1–13+ items), slide carousels, video/Live Photo badges, and lightbox viewer |
 | `bn:link` | `large`/`auto` 16:9 hero preview cards and `small` compact cards |
 | `bn:file` / `bn:pdf` | 30×45 thumbnail file cards that open sidecar attachments directly in Obsidian |
-| `bn:location` | Coordinate grid preview card with caption strip and Apple Maps link |
+| `bn:location` | Web Mercator tiled map preview card (with offline grid fallback), frosted caption bar, and Apple Maps link |
 | `bn:altitude` | All 5 styles (including Sunrise/Sunset rows), supporting `m`/`ft`, DMS/decimal GPS, and `kPa`/`mBar`/`atm`/`mmHg` |
-| `bn:route` | SVG polyline and numbered-stop map preview, transport badge, collapsible stops, checklists, segment distances, and total distance |
+| `bn:route` | Web Mercator tiled map preview with aligned polyline and numbered stop pins (plus offline grid fallback), transport badge, collapsible stops, checklists, segment distances, and total distance |
 | `bn:logger` | Icon circle, vertical dot-rail time ranges with adaptive duration, CapIt stickers/stamps, and all 10 custom field types |
 | `bn:capit` | Sized sticker/stamp frame with rich Markdown caption |
 | `bn:sketch` | Exported PNG preview (with optional dark-mode ink inversion) or drawing placeholder |
@@ -69,12 +69,13 @@ In addition to `bn:` code fences, Bloomnote's portable HTML-comment annotations 
 
 Export notes from Bloomnote via **Export → Markdown** and copy the exported `.md` file together with its sibling sidecar assets (`./photo.jpg`, `./voice.m4a`, etc.) into the same folder in your Obsidian vault.
 
-You can customize the theme palette (16 Bloomnote themes or Obsidian's accent color), card surface, temperature unit, portable block rendering, and dark-mode sketch inversion in the plugin settings.
+You can customize the theme palette (16 Bloomnote themes or Obsidian's accent color), card surface, temperature unit, map tile style (OpenStreetMap standard, soft, OpenTopoMap terrain, or off), portable block rendering, and dark-mode sketch inversion in the plugin settings.
 
 ## Network & Privacy
 
-- **Zero telemetry or tracking**: This plugin makes no background API requests and collects no user data.
-- **Offline-first**: All sidecar images, audio, routes, and weather snapshots are read directly from local vault files.
+- **Zero telemetry or tracking**: This plugin collects no user data and makes no analytics or background API requests.
+- **Map background tiles (optional)**: To show real map backgrounds behind `bn:route`, `bn:location`, `bn:health` workout routes, and `bn:logger` location fields, the plugin loads standard raster map tiles from OpenStreetMap (`tile.openstreetmap.org` / `tile.openstreetmap.fr`) or OpenTopoMap (`tile.opentopomap.org`), with automatic dark-mode styling. You can switch **Map tiles** to **Off (offline grid)** in plugin settings at any time to disable tile requests completely; offline or failed tiles automatically fall back to a clean vector grid.
+- **Local-first vault assets**: All sidecar images, audio, routes, and weather snapshots are read directly from local vault files.
 - **External media URLs**: When a `bn:music`, `bn:media`, `bn:podcast`, or `bn:link` block lacks a local sidecar artwork/icon file and contains an explicit `https://` artwork URL in the Markdown note, the image element may load that URL. Clicking external links or "Open in Maps" opens the URL in your browser.
 
 ## Development
@@ -95,4 +96,4 @@ sh scripts/install.sh /path/to/your-vault
 
 - **使用方式**：从 Bloomnote 选择「导出 → Markdown」，将导出的 `.md` 文件及同目录附件放入 Obsidian 库中即可自动渲染。
 - **编辑体验**：源码模式保持原始 Markdown；实时预览（Live Preview）中将光标移入块范围会自动展开源码供编辑，移出后恢复卡片视图。
-- **插件设置**：支持切换 Bloomnote 16 套配色或跟随 Obsidian 强调色、卡片表面风格、温度单位（自动 / °C / °F）、便携注释块开关及深色模式手绘反色。
+- **插件设置**：支持切换 Bloomnote 16 套配色或跟随 Obsidian 强调色、卡片表面风格、温度单位（自动 / °C / °F）、地图瓦片源（OpenStreetMap 标准/柔和、OpenTopoMap 地形或关闭纯离线网格）、便携注释块开关及深色模式手绘反色。

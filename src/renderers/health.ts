@@ -8,6 +8,8 @@ import {
 } from "../dates";
 import { activityRingsSVG, blockEl, placeholderCard, spacer } from "../dom";
 import { createSvgEl, sfIcon } from "../icons";
+import { renderTiledMap } from "../map-tiles";
+import { MapTileProvider } from "../settings";
 import { BlockRenderer } from "./types";
 
 interface LegacyWorkoutJSON {
@@ -165,13 +167,14 @@ export function buildWorkoutRouteSvg(segments: RoutePoint[][]): SVGElement | nul
  * Renders `bn:health` matching `MarkdownToHTML.swift` lines 3165-3243 and 3810-3929.
  * Supports flat & legacy Workout (with GPS route SVG), Sleep, Complete Activity Rings, and Partial Activity.
  */
-export const health: BlockRenderer = async (el, fields, { assets }) => {
+export const health: BlockRenderer = async (el, fields, { assets, settings }) => {
     if (fields.isPlaceholderOnly) {
         placeholderCard(el, "health");
         return;
     }
 
     const titleOverride = fields.nonEmptyStr("titleOverride");
+    const mapProvider = settings.mapTiles ?? "osm";
 
     // Load optional workout GPS route sidecars
     const routeSegments = await loadWorkoutRouteSegments(fields, assets);
@@ -179,7 +182,7 @@ export const health: BlockRenderer = async (el, fields, { assets }) => {
     // 1. Workout branch (flat fields, legacy `workout` JSON, or `journalWorkout` sidecar)
     const workout = await resolveWorkout(fields, assets, titleOverride);
     if (workout) {
-        renderWorkoutCard(el, workout, routeSegments);
+        renderWorkoutCard(el, workout, routeSegments, mapProvider);
         return;
     }
 
@@ -187,7 +190,7 @@ export const health: BlockRenderer = async (el, fields, { assets }) => {
         const card = blockEl(el, "secondary");
         sfIcon(card.createSpan({ cls: "inline-symbol" }), "heart.text.square", "❤️");
         card.appendText(" Open Bloomnote on the device that imported this activity to sync its details.");
-        if (routeSegments) appendWorkoutRoute(el, routeSegments);
+        if (routeSegments) appendWorkoutRoute(el, routeSegments, mapProvider);
         return;
     }
 
@@ -283,7 +286,12 @@ export const health: BlockRenderer = async (el, fields, { assets }) => {
     }
 };
 
-function renderWorkoutCard(el: HTMLElement, w: ResolvedWorkout, routeSegments: RoutePoint[][] | null): void {
+function renderWorkoutCard(
+    el: HTMLElement,
+    w: ResolvedWorkout,
+    routeSegments: RoutePoint[][] | null,
+    mapProvider: MapTileProvider
+): void {
     const card = blockEl(el, "workout-card");
     const row = card.createDiv({ cls: "workout" });
 
@@ -343,11 +351,26 @@ function renderWorkoutCard(el: HTMLElement, w: ResolvedWorkout, routeSegments: R
     }
 
     if (routeSegments) {
-        appendWorkoutRoute(card, routeSegments);
+        appendWorkoutRoute(card, routeSegments, mapProvider);
     }
 }
 
-function appendWorkoutRoute(parent: HTMLElement, segments: RoutePoint[][]): void {
+function appendWorkoutRoute(parent: HTMLElement, segments: RoutePoint[][], mapProvider: MapTileProvider): void {
+    if (mapProvider !== "off") {
+        const stage = renderTiledMap(parent, {
+            provider: mapProvider,
+            stageClass: "workout-map workout-map-stage",
+            frameHeight: 132,
+            fitWidth: 310,
+            fitHeight: 92,
+            polylines: segments,
+            strokeColor: "var(--health-move)",
+            strokeWidth: 3.5,
+            showEndpoints: true,
+            ariaLabel: "Workout Route",
+        });
+        if (stage) return;
+    }
     const svg = buildWorkoutRouteSvg(segments);
     if (!svg) return;
     const map = parent.createDiv({ cls: "workout-map workout-line" });

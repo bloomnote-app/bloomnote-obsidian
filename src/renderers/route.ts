@@ -1,13 +1,9 @@
 import { mapsUrl } from "../assets";
 import { formatDistance, mediumDate, mediumDateTime, parseFlexibleDate } from "../dates";
 import { blockEl, externalLink, placeholderCard, taskBox } from "../dom";
-import { createSvgEl, sfIcon } from "../icons";
+import { sfIcon } from "../icons";
+import { isValidCoord, MapCoord, renderTiledMap } from "../map-tiles";
 import { BlockRenderer } from "./types";
-
-interface CoordinateJSON {
-    latitude: number;
-    longitude: number;
-}
 
 interface RouteChecklistJSON {
     text?: string;
@@ -20,7 +16,7 @@ interface RouteChecklistJSON {
 interface RouteStopJSON {
     name?: string;
     address?: string;
-    coordinate?: CoordinateJSON;
+    coordinate?: MapCoord;
     note?: string;
     time?: number | string;
     startTime?: number | string;
@@ -34,136 +30,13 @@ const TRANSPORT_META: Record<string, { label: string; symbol: string; emoji: str
     transit: { label: "Transit", symbol: "tram", emoji: "🚇" },
 };
 
-function buildRouteMapSvg(
-    polylines: CoordinateJSON[][],
-    stops: Array<{ index: number; coord: CoordinateJSON }>
-): SVGElement | null {
-    const allPts: CoordinateJSON[] = [];
-    for (const line of polylines) {
-        for (const p of line) {
-            if (isValidCoord(p)) allPts.push(p);
-        }
-    }
-    for (const s of stops) {
-        if (isValidCoord(s.coord)) allPts.push(s.coord);
-    }
-    if (allPts.length < 2) return null;
-
-    const ref = allPts[0];
-    const lonScale = Math.cos((ref.latitude * Math.PI) / 180);
-    const proj = (c: CoordinateJSON): [number, number] => {
-        let dLon = c.longitude - ref.longitude;
-        if (dLon > 180) dLon -= 360;
-        if (dLon < -180) dLon += 360;
-        return [dLon * lonScale, ref.latitude - c.latitude];
-    };
-
-    let minX = Infinity;
-    let minY = Infinity;
-    let maxX = -Infinity;
-    let maxY = -Infinity;
-    for (const p of allPts) {
-        const [x, y] = proj(p);
-        minX = Math.min(minX, x);
-        minY = Math.min(minY, y);
-        maxX = Math.max(maxX, x);
-        maxY = Math.max(maxY, y);
-    }
-
-    const spanX = Math.max(maxX - minX, 0.0001);
-    const spanY = Math.max(maxY - minY, 0.0001);
-    const viewW = 480;
-    const viewH = 168;
-    const pad = 22;
-    const scale = Math.min((viewW - pad * 2) / spanX, (viewH - pad * 2) / spanY);
-    const offX = (viewW - spanX * scale) / 2;
-    const offY = (viewH - spanY * scale) / 2;
-
-    const toScreen = (c: CoordinateJSON): [number, number] => {
-        const [px, py] = proj(c);
-        return [offX + (px - minX) * scale, offY + (py - minY) * scale];
-    };
-
-    const svg = createSvgEl("svg", {
-        viewBox: `0 0 ${viewW} ${viewH}`,
-        preserveAspectRatio: "xMidYMid meet",
-        "aria-hidden": "true",
-    });
-
-    const linesToDraw = polylines.length > 0 ? polylines : [stops.map((s) => s.coord)];
-    for (const line of linesToDraw) {
-        const valid = line.filter(isValidCoord);
-        if (valid.length < 2) continue;
-        const step = valid.length > 160 ? (valid.length - 1) / 159 : 1;
-        const count = valid.length > 160 ? 160 : valid.length;
-        const dParts: string[] = [];
-        for (let i = 0; i < count; i++) {
-            const idx = i === count - 1 ? valid.length - 1 : Math.round(i * step);
-            const [sx, sy] = toScreen(valid[idx]);
-            dParts.push(`${i === 0 ? "M" : "L"}${sx.toFixed(1)} ${sy.toFixed(1)}`);
-        }
-        svg.appendChild(
-            createSvgEl("path", {
-                d: dParts.join(" "),
-                fill: "none",
-                stroke: "var(--tint)",
-                "stroke-width": 3,
-                "stroke-linecap": "round",
-                "stroke-linejoin": "round",
-                "stroke-dasharray": polylines.length > 0 ? "" : "6 4",
-                opacity: 0.85,
-            })
-        );
-    }
-
-    for (const stop of stops) {
-        if (!isValidCoord(stop.coord)) continue;
-        const [sx, sy] = toScreen(stop.coord);
-        const g = createSvgEl("g", { transform: `translate(${sx.toFixed(1)} ${sy.toFixed(1)})` });
-        g.appendChild(
-            createSvgEl("circle", {
-                r: 10,
-                fill: "var(--tint)",
-                stroke: "var(--card)",
-                "stroke-width": 2,
-            })
-        );
-        const label = createSvgEl("text", {
-            x: 0,
-            y: 3.5,
-            "text-anchor": "middle",
-            fill: "#FFFFFF",
-            "font-size": 10,
-            "font-weight": 700,
-        });
-        label.textContent = String(stop.index);
-        g.appendChild(label);
-        svg.appendChild(g);
-    }
-
-    return svg;
-}
-
-function isValidCoord(c: CoordinateJSON | undefined): c is CoordinateJSON {
-    return Boolean(
-        c &&
-            typeof c.latitude === "number" &&
-            typeof c.longitude === "number" &&
-            Number.isFinite(c.latitude) &&
-            Number.isFinite(c.longitude) &&
-            c.latitude >= -90 &&
-            c.latitude <= 90 &&
-            c.longitude >= -180 &&
-            c.longitude <= 180
-    );
-}
-
 /**
- * Renders `bn:route` matching `MarkdownToHTML.swift` lines 3389-3445.
+ * Renders `bn:route` matching `MarkdownToHTML.swift` lines 3425-3490.
  * Supports current `stop.1..N`, legacy `locations` JSON, `transport`, `tripStartDate`/`tripEndDate`,
- * `polyline` sidecar JSON, collapsible `isExpand`, stop checklists, and Total Distance summary card.
+ * `polyline` sidecar JSON, Web Mercator map tiles with offline SVG fallback, collapsible `isExpand`,
+ * stop checklists, and Total Distance summary card.
  */
-export const route: BlockRenderer = async (el, fields, { assets }) => {
+export const route: BlockRenderer = async (el, fields, { assets, settings }) => {
     if (fields.isPlaceholderOnly) {
         placeholderCard(el, "route");
         return;
@@ -198,7 +71,7 @@ export const route: BlockRenderer = async (el, fields, { assets }) => {
         return;
     }
 
-    const polylines = (await assets.readJson<CoordinateJSON[][]>(fields.str("polyline"))) ?? [];
+    const polylines = (await assets.readJson<MapCoord[][]>(fields.str("polyline"))) ?? [];
 
     const wrap = el.createDiv({ cls: "route" });
 
@@ -237,17 +110,23 @@ export const route: BlockRenderer = async (el, fields, { assets }) => {
         head.createDiv({ cls: "route-title", text: title });
     }
 
-    // SVG polyline & stop pins map preview
+    // Web Mercator tiled map preview with aligned SVG polyline & numbered stop pins
     const numberedCoords = stops
         .map((s, idx) => (isValidCoord(s.coordinate) ? { index: idx + 1, coord: s.coordinate } : null))
-        .filter((x): x is { index: number; coord: CoordinateJSON } => x !== null);
-    const svgMap = buildRouteMapSvg(Array.isArray(polylines) ? polylines : [], numberedCoords);
-    if (svgMap) {
-        const mapBox = head.createDiv({ cls: "route-svg-map" });
-        mapBox.setAttr("role", "img");
-        mapBox.setAttr("aria-label", title ? `Route map: ${title}` : "Route map");
-        mapBox.appendChild(svgMap);
-    }
+        .filter((x): x is { index: number; coord: MapCoord } => x !== null);
+    renderTiledMap(head, {
+        provider: settings.mapTiles ?? "osm",
+        stageClass: "route-svg-map route-map-stage",
+        frameHeight: 200,
+        fitWidth: 320,
+        fitHeight: 152,
+        polylines: Array.isArray(polylines) ? polylines : [],
+        stops: numberedCoords,
+        strokeColor: "var(--tint)",
+        strokeWidth: 3.5,
+        dashedIfNoPolylines: true,
+        ariaLabel: title ? `Route map: ${title}` : "Route map",
+    });
 
     if (stops.length === 0) return;
 
