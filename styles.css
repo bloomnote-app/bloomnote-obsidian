@@ -2912,9 +2912,55 @@ body.theme-dark .bn-container .bn-map-endpoint {
 }
 
 .bn-container .workout-map.workout-map-stage {
-    margin-top: 0;
-    height: 132px;
+    margin-top: var(--bn-workout-map-overlap);
+    height: var(--bn-workout-map-height);
     border-radius: 0 0 var(--block-radius) var(--block-radius);
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 10.53%,
+        rgba(0, 0, 0, 0.18) 22.37%,
+        rgba(0, 0, 0, 0.48) 31.58%,
+        rgba(0, 0, 0, 0.78) 42.11%,
+        #000000 52.63%,
+        #000000 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 10.53%,
+        rgba(0, 0, 0, 0.18) 22.37%,
+        rgba(0, 0, 0, 0.48) 31.58%,
+        rgba(0, 0, 0, 0.78) 42.11%,
+        #000000 52.63%,
+        #000000 100%
+    );
+}
+
+.bn-container .workout-line {
+    margin-top: var(--bn-workout-map-overlap);
+    height: var(--bn-workout-map-height);
+    padding: calc(var(--bn-padding) - var(--bn-workout-map-overlap)) var(--bn-padding) var(--bn-padding);
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 10.53%,
+        rgba(0, 0, 0, 0.18) 22.37%,
+        rgba(0, 0, 0, 0.48) 31.58%,
+        rgba(0, 0, 0, 0.78) 42.11%,
+        #000000 52.63%,
+        #000000 100%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 10.53%,
+        rgba(0, 0, 0, 0.18) 22.37%,
+        rgba(0, 0, 0, 0.48) 31.58%,
+        rgba(0, 0, 0, 0.78) 42.11%,
+        #000000 52.63%,
+        #000000 100%
+    );
 }
 
 .bn-container .logger-map .logger-map-stage {

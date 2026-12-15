@@ -360,9 +360,10 @@ function appendWorkoutRoute(parent: HTMLElement, segments: RoutePoint[][], mapPr
         const stage = renderTiledMap(parent, {
             provider: mapProvider,
             stageClass: "workout-map workout-map-stage",
-            frameHeight: 132,
+            frameHeight: 152,
             fitWidth: 310,
-            fitHeight: 92,
+            fitHeight: 76,
+            centerOffsetY: 24,
             polylines: segments,
             strokeColor: "var(--health-move)",
             strokeWidth: 3.5,
