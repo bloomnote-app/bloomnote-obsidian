@@ -174,7 +174,7 @@ export const health: BlockRenderer = async (el, fields, { assets, settings }) =>
     }
 
     const titleOverride = fields.nonEmptyStr("titleOverride");
-    const mapProvider = settings.mapTiles ?? "osm";
+    const mapProvider = settings.mapTiles ?? "hot";
 
     // Load optional workout GPS route sidecars
     const routeSegments = await loadWorkoutRouteSegments(fields, assets);

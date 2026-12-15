@@ -115,7 +115,7 @@ export const route: BlockRenderer = async (el, fields, { assets, settings }) => 
         .map((s, idx) => (isValidCoord(s.coordinate) ? { index: idx + 1, coord: s.coordinate } : null))
         .filter((x): x is { index: number; coord: MapCoord } => x !== null);
     renderTiledMap(head, {
-        provider: settings.mapTiles ?? "osm",
+        provider: settings.mapTiles ?? "hot",
         stageClass: "route-svg-map route-map-stage",
         frameHeight: 200,
         fitWidth: 320,

@@ -217,7 +217,7 @@ export const logger: BlockRenderer = (el, fields, { assets, settings }) => {
             if (!entry) {
                 valEl.createSpan({ cls: "secondary", text: "—" });
             } else {
-                renderFieldValue(valEl, def, entry, settings.mapTiles ?? "osm");
+                renderFieldValue(valEl, def, entry, settings.mapTiles ?? "hot");
             }
         }
     }

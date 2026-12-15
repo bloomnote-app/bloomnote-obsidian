@@ -28,7 +28,7 @@ export const location: BlockRenderer = (el, fields, { settings }) => {
     }
 
     const card = blockEl(el, "map");
-    const provider = settings.mapTiles ?? "osm";
+    const provider = settings.mapTiles ?? "hot";
 
     if (coord && provider !== "off") {
         const mapStage = renderTiledMap(card, {

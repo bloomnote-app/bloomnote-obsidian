@@ -37,7 +37,7 @@ export const DEFAULT_SETTINGS: BloomnoteSettings = {
     theme: "theme0",
     surface: "bloomnote",
     temperatureUnit: "auto",
-    mapTiles: "osm",
+    mapTiles: "hot",
     renderPortableBlocks: true,
     renderStandaloneFileLinks: true,
     invertSketchesInDarkMode: true,
@@ -146,8 +146,8 @@ export class BloomnoteSettingTab extends PluginSettingTab {
                 "Load map background tiles for route, location, and workout cards from OpenStreetMap or OpenTopoMap. Choose off to stay strictly offline."
             )
             .addDropdown((dd) => {
-                dd.addOption("osm", "OpenStreetMap (standard)")
-                    .addOption("hot", "OpenStreetMap (soft)")
+                dd.addOption("hot", "OpenStreetMap (soft)")
+                    .addOption("osm", "OpenStreetMap (standard)")
                     .addOption("topo", "OpenTopoMap (terrain)")
                     .addOption("off", "Off (offline grid)")
                     .setValue(this.plugin.settings.mapTiles)
